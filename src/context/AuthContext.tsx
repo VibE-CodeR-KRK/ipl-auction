@@ -1,20 +1,29 @@
 "use client";
 
 import { createContext, useState, useEffect, ReactNode } from "react";
-import { onAuthStateChanged, User, signOut as firebaseSignOut, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { 
+  onAuthStateChanged, 
+  User, 
+  signOut as firebaseSignOut, 
+  createUserWithEmailAndPassword, 
+  signInWithEmailAndPassword, 
+  updateProfile 
+} from "firebase/auth";
 import { auth } from "@/lib/firebase";
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  signInWithGoogle: () => Promise<void>;
+  signUp: (email: string, password: string, displayName: string) => Promise<void>;
+  signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextType>({
   user: null,
   loading: true,
-  signInWithGoogle: async () => {},
+  signUp: async () => {},
+  signIn: async () => {},
   signOut: async () => {},
 });
 
@@ -31,12 +40,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => unsubscribe();
   }, []);
 
-  const signInWithGoogle = async () => {
-    const provider = new GoogleAuthProvider();
+  const signUp = async (email: string, password: string, displayName: string) => {
     try {
-      await signInWithPopup(auth, provider);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      if (userCredential.user) {
+        await updateProfile(userCredential.user, { displayName });
+        // Manually update the user in state to reflect the new display name immediately
+        setUser({ ...userCredential.user, displayName });
+      }
     } catch (error) {
-      console.error("Error during Google sign-in:", error);
+      console.error("Error during sign-up:", error);
+      throw error;
+    }
+  };
+
+  const signIn = async (email: string, password: string) => {
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+      console.error("Error during sign-in:", error);
       throw error;
     }
   };
@@ -52,7 +74,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const value = {
     user,
     loading,
-    signInWithGoogle,
+    signUp,
+    signIn,
     signOut,
   };
 
