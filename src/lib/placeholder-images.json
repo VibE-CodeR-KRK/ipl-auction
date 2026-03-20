@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-cricket",
+      "description": "A cricket stadium at night with floodlights.",
+      "imageUrl": "https://picsum.photos/seed/cricket-hero/1920/1080",
+      "imageHint": "cricket stadium"
+    },
+    {
+      "id": "player-1",
+      "description": "Portrait of a male cricket player.",
+      "imageUrl": "https://picsum.photos/seed/player1/200/200",
+      "imageHint": "cricket player"
+    },
+    {
+      "id": "player-2",
+      "description": "Portrait of a male cricket player in action.",
+      "imageUrl": "https://picsum.photos/seed/player2/200/200",
+      "imageHint": "cricket player"
+    },
+    {
+      "id": "player-3",
+      "description": "Portrait of a male cricket player celebrating.",
+      "imageUrl": "https://picsum.photos/seed/player3/200/200",
+      "imageHint": "cricket player"
+    },
+    {
+      "id": "player-4",
+      "description": "Portrait of a male cricket bowler.",
+      "imageUrl": "https://picsum.photos/seed/player4/200/200",
+      "imageHint": "cricket player"
+    },
+    {
+      "id": "player-5",
+      "description": "Portrait of a male cricket batsman.",
+      "imageUrl": "https://picsum.photos/seed/player5/200/200",
+      "imageHint": "cricket player"
+    },
+    {
+      "id": "player-6",
+      "description": "Portrait of a male cricket wicket-keeper.",
+      "imageUrl": "https://picsum.photos/seed/player6/200/200",
+      "imageHint": "cricket player"
+    }
+  ]
 }
