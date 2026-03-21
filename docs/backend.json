@@ -1,0 +1,9 @@
+{
+  "auth": {
+    "providers": [
+      "password"
+    ]
+  },
+  "entities": {},
+  "firestore": {}
+}
