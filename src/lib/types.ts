@@ -1,3 +1,5 @@
+import { Timestamp } from 'firebase/firestore';
+
 export type Player = {
   id: string;
   name: string;
@@ -14,12 +16,16 @@ export type RoomUser = {
   displayName: string;
   photoURL: string;
   isReady: boolean;
+  budget: number;
 };
 
 export type Room = {
-  id: string;
+  id: string; // The document ID
   hostId: string;
   status: 'lobby' | 'auction' | 'finished';
-  users: RoomUser[];
-  // other room properties
+  currentPlayerId?: string | null;
+  currentBid?: number;
+  currentBidderId?: string | null;
+  timerEndsAt?: Timestamp | null;
+  createdAt: Timestamp;
 };

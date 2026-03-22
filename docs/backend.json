@@ -1,10 +1,96 @@
 {
   "auth": {
     "providers": [
-      "password",
-      "google.com"
+      "password"
     ]
   },
-  "entities": {},
-  "firestore": {}
+  "entities": {
+    "Room": {
+      "title": "Auction Room",
+      "description": "Represents a single auction room.",
+      "type": "object",
+      "properties": {
+        "hostId": {
+          "type": "string",
+          "description": "The UID of the user who created the room."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "lobby",
+            "auction",
+            "finished"
+          ],
+          "description": "The current state of the room."
+        },
+        "currentPlayerId": {
+          "type": "string",
+          "description": "The ID of the player currently up for auction."
+        },
+        "currentBid": {
+          "type": "number",
+          "description": "The current highest bid for the player."
+        },
+        "currentBidderId": {
+          "type": "string",
+          "description": "The UID of the user with the highest bid."
+        },
+        "timerEndsAt": {
+          "type": "object",
+          "description": "A Firestore timestamp for when the current bid timer ends."
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "A Firestore timestamp for when the room was created."
+        }
+      },
+      "required": [
+        "hostId",
+        "status",
+        "createdAt"
+      ]
+    },
+    "RoomUser": {
+      "title": "Room User",
+      "description": "Represents a user within an auction room.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL for the user's profile picture."
+        },
+        "isReady": {
+          "type": "boolean",
+          "description": "Whether the user is ready to start the auction."
+        },
+        "budget": {
+          "type": "number",
+          "description": "The user's remaining budget."
+        }
+      },
+      "required": [
+        "displayName",
+        "isReady",
+        "budget"
+      ]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": {
+        "$ref": "#/entities/Room"
+      },
+      "description": "Collection of all auction rooms."
+    },
+    "/rooms/{roomId}/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/RoomUser"
+      },
+      "description": "Sub-collection of users participating in a specific room."
+    }
+  }
 }
