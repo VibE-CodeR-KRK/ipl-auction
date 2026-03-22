@@ -11,7 +11,7 @@ import { PlayerCard } from "@/components/PlayerCard";
 import { players as allPlayers } from "@/lib/players";
 import type { Player, Room, RoomPlayer } from "@/lib/types";
 import { firestore } from "@/lib/firebase";
-import { doc, onSnapshot, updateDoc, runTransaction, collection, setDoc } from "firebase/firestore";
+import { doc, onSnapshot, updateDoc, runTransaction, collection, setDoc, deleteField } from "firebase/firestore";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, XCircle, Pause, Play, Square } from "lucide-react";
@@ -260,7 +260,7 @@ export default function AuctionRoomPage() {
     await updateDoc(roomRef, {
         status: 'paused',
         remainingTimeOnPause: remaining > 0 ? remaining : 0,
-        timerEnd: null,
+        timerEnd: deleteField(),
     });
   };
 
@@ -270,7 +270,7 @@ export default function AuctionRoomPage() {
     await updateDoc(roomRef, {
         status: 'auctioning',
         timerEnd: Date.now() + (room.remainingTimeOnPause || room.auctionTimerDuration * 1000),
-        remainingTimeOnPause: null,
+        remainingTimeOnPause: deleteField(),
     });
   };
 
