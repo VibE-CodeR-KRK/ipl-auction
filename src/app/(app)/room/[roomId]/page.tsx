@@ -11,10 +11,10 @@ import { PlayerCard } from "@/components/PlayerCard";
 import { players as allPlayers } from "@/lib/players";
 import type { Player, Room, RoomPlayer } from "@/lib/types";
 import { firestore } from "@/lib/firebase";
-import { doc, onSnapshot, updateDoc, runTransaction, collection, setDoc, deleteField } from "firebase/firestore";
+import { doc, onSnapshot, updateDoc, runTransaction, collection, setDoc } from "firebase/firestore";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle, XCircle, Pause, Play, Square } from "lucide-react";
+import { CheckCircle, XCircle, Square } from "lucide-react";
 
 // Custom hook to get the previous value
 function usePrevious<T>(value: T) {
@@ -47,7 +47,7 @@ export default function AuctionRoomPage() {
 
     const prevPlayerId = prevRoom.currentPlayerId;
     const currentPlayerId = room.currentPlayerId;
-    const auctionJustFinished = (prevRoom.status === 'auctioning' || prevRoom.status === 'paused') && room.status === 'finished';
+    const auctionJustFinished = prevRoom.status === 'auctioning' && room.status === 'finished';
 
     if (prevPlayerId && (prevPlayerId !== currentPlayerId || auctionJustFinished)) {
         const processedPlayer = allPlayers.find(p => p.id === prevPlayerId);
@@ -172,11 +172,6 @@ export default function AuctionRoomPage() {
   
   // Timer logic
   useEffect(() => {
-    if (room?.status === 'paused' && room.remainingTimeOnPause !== null && room.remainingTimeOnPause !== undefined) {
-      setTimeLeft(Math.round(room.remainingTimeOnPause / 1000));
-      return;
-    }
-
     if (room?.status !== 'auctioning' || !room.timerEnd) {
       setTimeLeft(0);
       return;
@@ -199,7 +194,7 @@ export default function AuctionRoomPage() {
     }, 250);
 
     return () => clearInterval(interval);
-  }, [room?.timerEnd, room?.status, isHost, handleSellPlayer, room?.remainingTimeOnPause]);
+  }, [room?.timerEnd, room?.status, isHost, handleSellPlayer]);
 
 
   const handleToggleReady = async () => {
@@ -233,7 +228,7 @@ export default function AuctionRoomPage() {
   };
 
   const handlePlaceBid = async () => {
-    if (!user || !roomId || !room || !currentPlayer || timeLeft <= 0 || !currentUserData || room.status === 'paused') return;
+    if (!user || !roomId || !room || !currentPlayer || timeLeft <= 0 || !currentUserData) return;
 
     const newBidAmount = room.currentBid.amount + 5;
 
@@ -250,27 +245,6 @@ export default function AuctionRoomPage() {
             bidderName: currentUserData.name
         },
         timerEnd: Date.now() + (room.auctionTimerDuration * 1000),
-    });
-  };
-
-  const handlePauseAuction = async () => {
-    if (!isHost || !room || !roomId || room.status !== 'auctioning' || !room.timerEnd) return;
-    const roomRef = doc(firestore, `rooms/${roomId}`);
-    const remaining = room.timerEnd - Date.now();
-    await updateDoc(roomRef, {
-        status: 'paused',
-        remainingTimeOnPause: remaining > 0 ? remaining : 0,
-        timerEnd: deleteField(),
-    });
-  };
-
-  const handleResumeAuction = async () => {
-    if (!isHost || !room || !roomId || room.status !== 'paused') return;
-    const roomRef = doc(firestore, `rooms/${roomId}`);
-    await updateDoc(roomRef, {
-        status: 'auctioning',
-        timerEnd: Date.now() + (room.remainingTimeOnPause || room.auctionTimerDuration * 1000),
-        remainingTimeOnPause: deleteField(),
     });
   };
 
@@ -327,31 +301,18 @@ export default function AuctionRoomPage() {
     );
   }
 
-  if ((room.status === 'auctioning' || room.status === 'paused') && currentPlayer) {
+  if (room.status === 'auctioning' && currentPlayer) {
     const highestBidderName = room.currentBid?.bidderName;
     const canAffordNextBid = currentUserData.budget >= room.currentBid.amount + 5;
     return (
       <div className="space-y-6 relative">
-        {room.status === 'paused' && (
-            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg">
-                <div className="text-4xl font-bold font-headline flex items-center gap-4"><Pause/> AUCTION PAUSED</div>
-            </div>
-        )}
         {isHost && (
             <Card>
                 <CardHeader>
                     <CardTitle className="font-headline text-lg">Host Controls</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-2">
-                    {room.status === 'auctioning' && (
-                        <Button onClick={handlePauseAuction} variant="outline" size="sm"><Pause className="mr-2"/> Pause</Button>
-                    )}
-                    {room.status === 'paused' && (
-                        <Button onClick={handleResumeAuction} variant="outline" size="sm"><Play className="mr-2"/> Resume</Button>
-                    )}
-                    {(room.status === 'auctioning' || room.status === 'paused') && (
-                        <Button onClick={handleEndAuction} variant="destructive" size="sm"><Square className="mr-2"/> End Auction</Button>
-                    )}
+                    <Button onClick={handleEndAuction} variant="destructive" size="sm"><Square className="mr-2"/> End Auction</Button>
                 </CardContent>
             </Card>
         )}
@@ -378,7 +339,7 @@ export default function AuctionRoomPage() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button className="w-full font-bold text-lg py-6" onClick={handlePlaceBid} disabled={timeLeft === 0 || room.currentBid.bidderId === user.uid || !canAffordNextBid || room.status === 'paused'}>
+            <Button className="w-full font-bold text-lg py-6" onClick={handlePlaceBid} disabled={timeLeft === 0 || room.currentBid.bidderId === user.uid || !canAffordNextBid}>
               {room.currentBid.bidderId === user.uid 
                 ? "You are the highest bidder" 
                 : `Place Bid (₹${(room.currentBid.amount + 5).toLocaleString()} Lakh)`

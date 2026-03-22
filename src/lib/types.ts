@@ -33,12 +33,11 @@ export type Bid = {
 export type Room = {
   code: string;
   hostId: string;
-  status: 'waiting' | 'auctioning' | 'paused' | 'finished';
+  status: 'waiting' | 'auctioning' | 'finished';
   currentPlayerId: string | null;
   currentBid: Bid;
   timerEnd: number | null;
   auctionQueue: string[];
   soldPlayers: { [key: string]: SquadPlayer };
   auctionTimerDuration: number;
-  remainingTimeOnPause?: number | null;
 };

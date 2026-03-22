@@ -41,7 +41,6 @@ export default function DashboardPage() {
       auctionQueue: [],
       soldPlayers: {},
       auctionTimerDuration: timerDuration,
-      remainingTimeOnPause: null,
     };
 
     const newPlayer: RoomPlayer = {
