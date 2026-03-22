@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +16,15 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, XCircle } from "lucide-react";
 
+// Custom hook to get the previous value
+function usePrevious<T>(value: T) {
+  const ref = useRef<T>();
+  useEffect(() => {
+    ref.current = value;
+  });
+  return ref.current;
+}
+
 
 export default function AuctionRoomPage() {
   const { roomId } = useParams<{ roomId: string }>();
@@ -26,9 +35,39 @@ export default function AuctionRoomPage() {
   const [roomUsers, setRoomUsers] = useState<RoomPlayer[]>([]);
   const [currentPlayer, setCurrentPlayer] = useState<Player | null>(null);
   const [timeLeft, setTimeLeft] = useState(0);
+  
+  const prevRoom = usePrevious(room);
 
   const isHost = user?.uid === room?.hostId;
   const currentUserData = roomUsers.find(p => p.uid === user?.uid);
+
+  // Effect to show sold/unsold toasts
+  useEffect(() => {
+    if (!prevRoom || !room || room === prevRoom) return;
+
+    const prevPlayerId = prevRoom.currentPlayerId;
+    const currentPlayerId = room.currentPlayerId;
+    const auctionJustFinished = prevRoom.status === 'auctioning' && room.status === 'finished';
+
+    if (prevPlayerId && (prevPlayerId !== currentPlayerId || auctionJustFinished)) {
+        const processedPlayer = allPlayers.find(p => p.id === prevPlayerId);
+        if (!processedPlayer) return;
+
+        const lastBid = prevRoom.currentBid;
+
+        if (lastBid && lastBid.bidderId && lastBid.bidderName) {
+            toast({
+                title: `SOLD: ${processedPlayer.name}`,
+                description: `To ${lastBid.bidderName} for ₹${lastBid.amount.toLocaleString()} Lakh`,
+            });
+        } else {
+            toast({
+                title: `UNSOLD: ${processedPlayer.name}`,
+                description: "No bids were placed for this player.",
+            });
+        }
+    }
+  }, [room, prevRoom, toast]);
 
   // Subscribe to room data
   useEffect(() => {
