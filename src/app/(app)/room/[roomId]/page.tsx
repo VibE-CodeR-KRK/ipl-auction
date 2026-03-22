@@ -203,7 +203,7 @@ export default function AuctionRoomPage() {
   }
 
 
-  if (room.status === 'lobby') {
+  if (room.status === 'waiting') {
     const allReady = roomUsers.length > 1 && roomUsers.every(u => u.isReady);
     return (
       <Card>
