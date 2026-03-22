@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
 import { useToast } from "@/hooks/use-toast";
 import { PartyPopper, LogIn } from "lucide-react";
 import { firestore } from "@/lib/firebase";
@@ -18,6 +19,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [roomCode, setRoomCode] = useState("");
+  const [timerDuration, setTimerDuration] = useState(15);
   const { user } = useAuth();
 
   const handleCreateRoom = async () => {
@@ -38,6 +40,8 @@ export default function DashboardPage() {
       timerEnd: null,
       auctionQueue: [],
       soldPlayers: {},
+      auctionTimerDuration: timerDuration,
+      remainingTimeOnPause: null,
     };
 
     const newPlayer: RoomPlayer = {
@@ -96,7 +100,7 @@ export default function DashboardPage() {
           budget: 10000,
           squad: [],
           isReady: false,
-        });
+        }, { merge: true });
 
         router.push(`/room/${code}`);
       } else {
@@ -125,8 +129,22 @@ export default function DashboardPage() {
               Start a new auction and invite your friends to join.
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex-grow flex items-center justify-center">
-            <p className="text-foreground/70">Click the button below to generate a unique room code.</p>
+          <CardContent className="flex-grow space-y-6 pt-6">
+            <div className="space-y-4">
+              <Label htmlFor="timer-duration" className="text-center block">Bid Timer Duration ({timerDuration}s)</Label>
+              <div className="flex items-center gap-4 px-4">
+                <span className="text-sm text-muted-foreground">10s</span>
+                <Slider
+                  id="timer-duration"
+                  min={10}
+                  max={25}
+                  step={1}
+                  value={[timerDuration]}
+                  onValueChange={(value) => setTimerDuration(value[0])}
+                />
+                <span className="text-sm text-muted-foreground">25s</span>
+              </div>
+            </div>
           </CardContent>
           <CardFooter>
             <Button className="w-full font-bold" onClick={handleCreateRoom}>
