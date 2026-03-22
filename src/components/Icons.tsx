@@ -55,6 +55,13 @@ const Spinner = ({ className, ...props }: LucideProps) => (
   </svg>
 );
 
+const Google = (props: SVGProps<SVGSVGElement>) => (
+    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <title>Google</title>
+        <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.08-2.58 1.9-4.59 1.9-3.41 0-6.18-2.8-6.18-6.18s2.77-6.18 6.18-6.18c1.93 0 3.25.78 4.19 1.69l2.6-2.6C16.83 2.09 14.86 1 12.48 1 7.03 1 3 5.03 3 10.5s4.03 9.5 9.48 9.5c2.73 0 4.88-.91 6.48-2.62 1.66-1.74 2.18-4.14 2.18-7.17 0-.61-.06-1.21-.17-1.79h-8.8z"/>
+    </svg>
+);
+
 export const Icons = {
   Gavel,
   Users,
@@ -63,4 +70,5 @@ export const Icons = {
   Spinner,
   Command,
   CricketBatBall,
+  Google,
 };

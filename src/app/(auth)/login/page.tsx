@@ -12,7 +12,7 @@ import { Icons } from "@/components/Icons";
 import { useToast } from "@/hooks/use-toast";
 
 export default function LoginPage() {
-  const { user, loading, signIn } = useAuth();
+  const { user, loading, signIn, signInWithGoogle } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
   const [email, setEmail] = useState("");
@@ -41,6 +41,27 @@ export default function LoginPage() {
         variant: "destructive",
         title: "Uh oh! Something went wrong.",
         description: error.message || "There was a problem with your login attempt.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+  
+  const handleGoogleSignIn = async () => {
+    setIsSubmitting(true);
+    try {
+      await signInWithGoogle();
+      toast({
+        title: "Success!",
+        description: "You've successfully signed in.",
+      });
+      router.push("/dashboard");
+    } catch (error: any) {
+      console.error("Google sign-in failed:", error);
+      toast({
+        variant: "destructive",
+        title: "Uh oh! Something went wrong.",
+        description: error.message || "There was a problem with your Google sign-in attempt.",
       });
     } finally {
       setIsSubmitting(false);
@@ -96,6 +117,27 @@ export default function LoginPage() {
               ) : null}
               Sign In
             </Button>
+            
+            <div className="relative w-full">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">
+                  Or continue with
+                </span>
+              </div>
+            </div>
+
+            <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isSubmitting || loading}>
+              {isSubmitting ? (
+                <Icons.Spinner className="mr-2 h-4 w-4" />
+              ) : (
+                <Icons.Google className="mr-2 h-4 w-4" />
+              )}
+              Google
+            </Button>
+
             <p className="text-sm text-muted-foreground">
               Don't have an account?{" "}
               <Link href="/register" className="font-semibold text-primary hover:underline">
