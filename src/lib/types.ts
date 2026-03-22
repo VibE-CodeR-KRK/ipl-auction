@@ -3,6 +3,7 @@ export type Player = {
   name: string;
   team: string;
   role: 'Batsman' | 'Bowler' | 'All-Rounder' | 'Wicket-Keeper';
+  country: string;
   basePrice: number; // in Lakhs
   age: number;
   description: string;
@@ -40,4 +41,5 @@ export type Room = {
   auctionQueue: string[];
   soldPlayers: { [key: string]: SquadPlayer };
   auctionTimerDuration: number;
+  skippedBy: string[];
 };

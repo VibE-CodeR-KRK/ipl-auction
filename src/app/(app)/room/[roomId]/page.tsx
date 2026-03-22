@@ -11,10 +11,13 @@ import { PlayerCard } from "@/components/PlayerCard";
 import { players as allPlayers } from "@/lib/players";
 import type { Player, Room, RoomPlayer } from "@/lib/types";
 import { firestore } from "@/lib/firebase";
-import { doc, onSnapshot, updateDoc, runTransaction, collection, setDoc } from "firebase/firestore";
+import { doc, onSnapshot, updateDoc, runTransaction, collection, arrayUnion, arrayRemove } from "firebase/firestore";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle, XCircle, Square } from "lucide-react";
+import { CheckCircle, XCircle, Square, SkipForward } from "lucide-react";
+import { toCrore } from "@/lib/utils";
+
+const bidIncrements = [25, 50, 75, 100]; // In Lakhs
 
 // Custom hook to get the previous value
 function usePrevious<T>(value: T) {
@@ -35,16 +38,18 @@ export default function AuctionRoomPage() {
   const [roomUsers, setRoomUsers] = useState<RoomPlayer[]>([]);
   const [currentPlayer, setCurrentPlayer] = useState<Player | null>(null);
   const [timeLeft, setTimeLeft] = useState(0);
+  const [isSelling, setIsSelling] = useState(false);
   
   const prevRoom = usePrevious(room);
 
   const isHost = user?.uid === room?.hostId;
   const currentUserData = roomUsers.find(p => p.uid === user?.uid);
 
-  // Effect to show sold/unsold toasts
+  // Effect to show sold/unsold toasts and check for all skips
   useEffect(() => {
     if (!prevRoom || !room || room === prevRoom) return;
 
+    // Toast for sold/unsold
     const prevPlayerId = prevRoom.currentPlayerId;
     const currentPlayerId = room.currentPlayerId;
     const auctionJustFinished = prevRoom.status === 'auctioning' && room.status === 'finished';
@@ -58,7 +63,7 @@ export default function AuctionRoomPage() {
         if (lastBid && lastBid.bidderId && lastBid.bidderName) {
             toast({
                 title: `SOLD: ${processedPlayer.name}`,
-                description: `To ${lastBid.bidderName} for ₹${lastBid.amount.toLocaleString()} Lakh`,
+                description: `To ${lastBid.bidderName} for ${toCrore(lastBid.amount)}`,
             });
         } else {
             toast({
@@ -67,7 +72,15 @@ export default function AuctionRoomPage() {
             });
         }
     }
-  }, [room, prevRoom, toast]);
+
+    // Check if all players skipped
+    const allSkipped = roomUsers.length > 0 && roomUsers.every(p => room.skippedBy?.includes(p.uid));
+    if (isHost && !isSelling && room.status === 'auctioning' && allSkipped) {
+        setIsSelling(true);
+        handleSellPlayer(true).finally(() => setIsSelling(false));
+    }
+
+  }, [room, prevRoom, toast, roomUsers, isHost]);
 
   // Subscribe to room data
   useEffect(() => {
@@ -106,7 +119,7 @@ export default function AuctionRoomPage() {
     }
   }, [room?.currentPlayerId]);
   
-  const handleSellPlayer = useCallback(async () => {
+  const handleSellPlayer = useCallback(async (forceSell: boolean = false) => {
     if (!isHost || !room || !roomId || room.status !== 'auctioning') return;
   
     const roomRef = doc(firestore, `rooms/${roomId}`);
@@ -117,8 +130,10 @@ export default function AuctionRoomPage() {
         
         const currentData = freshRoomDoc.data() as Room;
 
-        const timeRemaining = currentData.timerEnd ? currentData.timerEnd - Date.now() : 0;
-        if (timeRemaining > 500) return; // Abort if timer isn't up
+        if (!forceSell) {
+          const timeRemaining = currentData.timerEnd ? currentData.timerEnd - Date.now() : 0;
+          if (timeRemaining > 500) return; // Abort if timer isn't up
+        }
   
         const { currentBid, currentPlayerId, soldPlayers = {}, auctionTimerDuration } = currentData;
         let newAuctionQueue = [...currentData.auctionQueue];
@@ -153,7 +168,8 @@ export default function AuctionRoomPage() {
             currentPlayerId: nextPlayerId,
             currentBid: { amount: nextPlayer.basePrice, bidderId: null, bidderName: null },
             timerEnd: Date.now() + (auctionTimerDuration * 1000),
-            soldPlayers
+            soldPlayers,
+            skippedBy: []
           });
         } else {
           transaction.update(roomRef, {
@@ -187,14 +203,15 @@ export default function AuctionRoomPage() {
       } else {
         setTimeLeft(0);
         clearInterval(interval);
-        if (isHost) {
-            handleSellPlayer();
+        if (isHost && !isSelling) {
+            setIsSelling(true);
+            handleSellPlayer().finally(() => setIsSelling(false));
         }
       }
     }, 250);
 
     return () => clearInterval(interval);
-  }, [room?.timerEnd, room?.status, isHost, handleSellPlayer]);
+  }, [room?.timerEnd, room?.status, isHost, handleSellPlayer, isSelling]);
 
 
   const handleToggleReady = async () => {
@@ -223,14 +240,15 @@ export default function AuctionRoomPage() {
             bidderId: null,
             bidderName: null
         },
-        timerEnd: Date.now() + (room.auctionTimerDuration * 1000)
+        timerEnd: Date.now() + (room.auctionTimerDuration * 1000),
+        skippedBy: []
     });
   };
 
-  const handlePlaceBid = async () => {
+  const handlePlaceBid = async (incrementInLakhs: number) => {
     if (!user || !roomId || !room || !currentPlayer || timeLeft <= 0 || !currentUserData) return;
 
-    const newBidAmount = room.currentBid.amount + 5;
+    const newBidAmount = room.currentBid.amount + incrementInLakhs;
 
     if (currentUserData.budget < newBidAmount) {
         toast({ variant: "destructive", title: "Not enough budget", description: "You cannot bid more than your remaining budget." });
@@ -245,7 +263,16 @@ export default function AuctionRoomPage() {
             bidderName: currentUserData.name
         },
         timerEnd: Date.now() + (room.auctionTimerDuration * 1000),
+        skippedBy: arrayRemove(user.uid)
     });
+  };
+  
+  const handleSkip = async () => {
+      if (!user || !roomId || !room || room.status !== 'auctioning' || room.skippedBy?.includes(user.uid)) return;
+      const roomRef = doc(firestore, `rooms/${roomId}`);
+      await updateDoc(roomRef, {
+          skippedBy: arrayUnion(user.uid)
+      });
   };
 
   const handleEndAuction = async () => {
@@ -302,8 +329,8 @@ export default function AuctionRoomPage() {
   }
 
   if (room.status === 'auctioning' && currentPlayer) {
-    const highestBidderName = room.currentBid?.bidderName;
-    const canAffordNextBid = currentUserData.budget >= room.currentBid.amount + 5;
+    const isMyBid = room.currentBid.bidderId === user.uid;
+    const hasSkipped = room.skippedBy?.includes(user.uid);
     return (
       <div className="space-y-6 relative">
         {isHost && (
@@ -316,35 +343,46 @@ export default function AuctionRoomPage() {
                 </CardContent>
             </Card>
         )}
-        <PlayerCard player={currentPlayer} />
+        <PlayerCard 
+            player={currentPlayer} 
+            currentBid={room.currentBid.amount}
+            winningBidder={room.currentBid.bidderName}
+        />
         
         <Card>
-          <CardHeader>
+          <CardHeader className="text-center">
             <CardTitle className="font-headline">Live Bidding</CardTitle>
-            <CardDescription>Players remaining in auction: {room.auctionQueue.length + 1}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 text-center">
-            <div className="text-6xl font-bold text-primary font-mono tabular-nums">{timeLeft}s</div>
+            <CardDescription>Players remaining: {room.auctionQueue.length + 1}</CardDescription>
+            <div className="text-6xl font-bold text-primary font-mono tabular-nums pt-2">{timeLeft}s</div>
             <Progress value={(timeLeft/ (room.auctionTimerDuration || 15)) * 100} className="w-full h-3" />
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-              <div className="p-4 bg-secondary rounded-lg">
-                <div className="text-sm text-muted-foreground">Current Bid</div>
-                <div className="text-3xl font-bold">₹{room.currentBid?.amount.toLocaleString()} Lakh</div>
-              </div>
-              <div className="p-4 bg-secondary rounded-lg">
-                <div className="text-sm text-muted-foreground">Highest Bidder</div>
-                <div className="text-3xl font-bold truncate">{highestBidderName || 'No bids yet'}</div>
-              </div>
+          </CardHeader>
+          <CardContent>
+             <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-2">
+                {bidIncrements.map(inc => {
+                    const newAmount = room.currentBid.amount + inc;
+                    const canAfford = currentUserData.budget >= newAmount;
+                    const isDisabled = timeLeft === 0 || isMyBid || !canAfford;
+                    return (
+                        <Button 
+                            key={inc}
+                            variant="outline"
+                            className="h-16 flex flex-col"
+                            onClick={() => handlePlaceBid(inc)}
+                            disabled={isDisabled}
+                        >
+                            <span className="font-bold text-lg">+ {toCrore(inc)}</span>
+                            <span className="text-muted-foreground text-xs">{toCrore(newAmount)}</span>
+                        </Button>
+                    )
+                })}
             </div>
           </CardContent>
-          <CardFooter>
-            <Button className="w-full font-bold text-lg py-6" onClick={handlePlaceBid} disabled={timeLeft === 0 || room.currentBid.bidderId === user.uid || !canAffordNextBid}>
-              {room.currentBid.bidderId === user.uid 
-                ? "You are the highest bidder" 
-                : `Place Bid (₹${(room.currentBid.amount + 5).toLocaleString()} Lakh)`
-              }
+          <CardFooter className="flex-col gap-2">
+            <Button variant="ghost" onClick={handleSkip} disabled={timeLeft === 0 || hasSkipped}>
+                <SkipForward className="mr-2"/>
+                {hasSkipped ? "You have skipped" : "Skip Player"}
             </Button>
+            <p className="text-sm text-muted-foreground">{room.skippedBy?.length || 0} / {roomUsers.length} players have skipped</p>
           </CardFooter>
         </Card>
       </div>

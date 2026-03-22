@@ -9,6 +9,7 @@ import { Trophy, Wallet, Shield } from "lucide-react";
 import { firestore } from "@/lib/firebase";
 import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
 import type { RoomPlayer } from "@/lib/types";
+import { toCrore } from "@/lib/utils";
 
 export default function LeaderboardPage() {
   const { roomId } = useParams<{ roomId: string }>();
@@ -77,7 +78,7 @@ export default function LeaderboardPage() {
                 <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-2 text-green-500">
                         <Wallet className="w-5 h-5" />
-                        <span className="font-semibold text-lg">₹{player.budget.toLocaleString()} L</span>
+                        <span className="font-semibold text-lg">{toCrore(player.budget)}</span>
                     </div>
                 </TableCell>
               </TableRow>

@@ -10,7 +10,8 @@ import { players as allPlayers } from "@/lib/players";
 import type { Player, RoomPlayer } from "@/lib/types";
 import { firestore } from "@/lib/firebase";
 import { doc, onSnapshot } from "firebase/firestore";
-import { Wallet, Shield, Users, Trophy } from "lucide-react";
+import { Wallet, Shield, Users } from "lucide-react";
+import { toCrore } from "@/lib/utils";
 
 export default function MySquadPage() {
   const { user } = useAuth();
@@ -68,12 +69,12 @@ export default function MySquadPage() {
                 <Wallet className="w-8 h-8 text-green-500"/>
                 <div>
                     <div className="text-sm text-muted-foreground">Budget Remaining</div>
-                    <div className="text-2xl font-bold text-green-500">₹{myPlayer.budget.toLocaleString()} L</div>
+                    <div className="text-2xl font-bold text-green-500">{toCrore(myPlayer.budget)}</div>
                 </div>
             </div>
             <div className="p-4 bg-secondary rounded-lg flex flex-col items-center justify-center gap-2 col-span-2">
                  <Shield className="w-8 h-8 text-blue-500"/>
-                 <div className="flex gap-4">
+                 <div className="flex flex-wrap items-center justify-center gap-4">
                     <div>
                         <div className="text-sm text-muted-foreground">Batsmen</div>
                         <div className="text-2xl font-bold">{composition.bat}</div>
@@ -106,7 +107,7 @@ export default function MySquadPage() {
                 <div key={player.id} className="relative">
                     <PlayerCard player={player} variant="compact" />
                     <div className="absolute top-2 right-2 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
-                        ₹{player.soldPrice.toLocaleString()} L
+                        {toCrore(player.soldPrice)}
                     </div>
               </div>
             ))}

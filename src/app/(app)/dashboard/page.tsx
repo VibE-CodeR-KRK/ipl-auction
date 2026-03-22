@@ -31,7 +31,7 @@ export default function DashboardPage() {
     const roomRef = doc(firestore, "rooms", newRoomCode);
     const playerRef = doc(firestore, "rooms", newRoomCode, "players", user.uid);
 
-    const newRoom: Omit<Room, "players"> = {
+    const newRoom: Room = {
       code: newRoomCode,
       hostId: user.uid,
       status: 'waiting',
@@ -41,6 +41,7 @@ export default function DashboardPage() {
       auctionQueue: [],
       soldPlayers: {},
       auctionTimerDuration: timerDuration,
+      skippedBy: [],
     };
 
     const newPlayer: RoomPlayer = {
