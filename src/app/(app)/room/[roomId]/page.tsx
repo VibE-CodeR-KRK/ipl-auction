@@ -378,9 +378,9 @@ export default function AuctionRoomPage() {
             </div>
           </CardContent>
           <CardFooter className="flex-col gap-2">
-            <Button variant="ghost" onClick={handleSkip} disabled={timeLeft === 0 || hasSkipped}>
+            <Button variant="ghost" onClick={handleSkip} disabled={timeLeft === 0 || hasSkipped || isMyBid}>
                 <SkipForward className="mr-2"/>
-                {hasSkipped ? "You have skipped" : "Skip Player"}
+                {hasSkipped ? "You have skipped" : isMyBid ? "You are the highest bidder" : "Skip Player"}
             </Button>
             <p className="text-sm text-muted-foreground">{room.skippedBy?.length || 0} / {roomUsers.length} players have skipped</p>
           </CardFooter>
