@@ -1,9 +1,7 @@
-import Image from "next/image";
 import type { Player } from "@/lib/types";
 import { cn, getCountryFlag, teamColors, toCrore } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { IndianRupee, Trophy } from "lucide-react";
 
 type PlayerCardProps = {
@@ -22,23 +20,12 @@ const roleColors: { [key: string]: string } = {
 };
 
 export function PlayerCard({ player, variant = "default", className, currentBid, winningBidder }: PlayerCardProps) {
-  const playerImage = PlaceHolderImages.find(p => p.id === player.imageId);
   const isCompact = variant === "compact";
   const teamColorClass = teamColors[player.team] || "text-foreground";
 
   return (
     <Card className={cn("overflow-hidden flex flex-col", className)}>
-      <CardHeader className={cn("flex flex-row items-start gap-4 p-4", { "p-3": isCompact })}>
-        {playerImage && (
-          <Image
-            src={playerImage.imageUrl}
-            alt={player.name}
-            width={isCompact ? 64 : 80}
-            height={isCompact ? 64 : 80}
-            className="rounded-full border-2 border-primary"
-            data-ai-hint={playerImage.imageHint}
-          />
-        )}
+      <CardHeader className={cn("p-4", { "p-3": isCompact })}>
         <div className="flex-1">
           <CardTitle className={cn("font-headline text-2xl", { "text-lg": isCompact })}>
             {player.name}

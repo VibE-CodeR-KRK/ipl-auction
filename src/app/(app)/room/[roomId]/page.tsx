@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { PlayerCard } from "@/components/PlayerCard";
@@ -301,10 +300,6 @@ export default function AuctionRoomPage() {
           {roomUsers.map(u => (
             <div key={u.uid} className="flex items-center justify-between p-3 bg-secondary rounded-lg">
               <div className="flex items-center gap-3">
-                <Avatar>
-                  <AvatarImage src={u.photoURL} />
-                  <AvatarFallback>{u.name.charAt(0)}</AvatarFallback>
-                </Avatar>
                 <span className="font-medium">{u.name} {u.uid === room.hostId && '(Host)'}</span>
               </div>
               <Badge variant={u.isReady ? "default" : "outline"}  className={u.isReady ? "border-green-500 text-green-500" : ""}>

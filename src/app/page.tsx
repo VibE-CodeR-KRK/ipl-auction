@@ -1,11 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Icons } from "@/components/Icons";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const howItWorks = [
   {
@@ -26,22 +24,11 @@ const howItWorks = [
 ];
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(p => p.id === "hero-cricket");
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-grow">
         <section className="relative w-full h-[70vh] md:h-[80vh] flex items-center justify-center text-center">
-          {heroImage && (
-             <Image
-              src={heroImage.imageUrl}
-              alt={heroImage.description}
-              fill
-              className="object-cover"
-              priority
-              data-ai-hint={heroImage.imageHint}
-            />
-          )}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
           <div className="relative z-10 container px-4 md:px-6">
             <div className="max-w-4xl mx-auto space-y-4">

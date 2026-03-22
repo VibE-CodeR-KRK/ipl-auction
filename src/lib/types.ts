@@ -7,7 +7,6 @@ export type Player = {
   basePrice: number; // in Lakhs
   age: number;
   description: string;
-  imageId: string;
 };
 
 export type SquadPlayer = {

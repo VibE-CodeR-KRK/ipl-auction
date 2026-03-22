@@ -10,7 +10,6 @@ import { firestore } from "@/lib/firebase";
 import { collection, onSnapshot } from "firebase/firestore";
 import { Wallet, Shield, Users } from "lucide-react";
 import { toCrore } from "@/lib/utils";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function SquadsPage() {
   const { roomId } = useParams<{ roomId: string }>();
@@ -59,16 +58,10 @@ export default function SquadsPage() {
         return (
           <Card key={player.uid} className="overflow-hidden">
             <CardHeader>
-              <div className="flex items-center gap-4">
-                <Avatar className="w-12 h-12">
-                  <AvatarImage src={player.photoURL} alt={player.name} />
-                  <AvatarFallback>{player.name.charAt(0)}</AvatarFallback>
-                </Avatar>
                 <div>
                   <CardTitle className="font-headline text-xl">{player.name}</CardTitle>
                   <CardDescription>Team overview and players purchased.</CardDescription>
                 </div>
-              </div>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
