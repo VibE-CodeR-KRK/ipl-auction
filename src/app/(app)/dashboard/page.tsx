@@ -8,11 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { PartyPopper, LogIn } from "lucide-react";
-import { database } from "@/lib/firebase";
+import { firestore } from "@/lib/firebase";
 import { useAuth } from "@/hooks/useAuth";
-import { ref, set, get } from "firebase/database";
+import { doc, setDoc, getDoc, writeBatch } from "firebase/firestore";
 import { generateRoomCode } from "@/lib/utils";
-import type { Room } from "@/lib/types";
+import type { Room, RoomPlayer } from "@/lib/types";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -26,22 +26,13 @@ export default function DashboardPage() {
       return;
     }
     const newRoomCode = generateRoomCode();
-    const roomRef = ref(database, `rooms/${newRoomCode}`);
+    const roomRef = doc(firestore, "rooms", newRoomCode);
+    const playerRef = doc(firestore, "rooms", newRoomCode, "players", user.uid);
 
-    const newRoom: Room = {
+    const newRoom: Omit<Room, "players"> = {
       code: newRoomCode,
       hostId: user.uid,
       status: 'waiting',
-      players: {
-        [user.uid]: {
-          uid: user.uid,
-          name: user.displayName || 'Host',
-          photoURL: user.photoURL || '',
-          budget: 10000,
-          squad: [],
-          isReady: false,
-        }
-      },
       currentPlayerId: null,
       currentBid: { amount: 0, bidderId: null, bidderName: null },
       timerEnd: null,
@@ -49,8 +40,21 @@ export default function DashboardPage() {
       soldPlayers: {},
     };
 
+    const newPlayer: RoomPlayer = {
+        uid: user.uid,
+        name: user.displayName || 'Host',
+        photoURL: user.photoURL || '',
+        budget: 10000,
+        squad: [],
+        isReady: false,
+    };
+
     try {
-      await set(roomRef, newRoom);
+      const batch = writeBatch(firestore);
+      batch.set(roomRef, newRoom);
+      batch.set(playerRef, newPlayer);
+      await batch.commit();
+
       toast({
         title: "Room Created!",
         description: `Your new room code is ${newRoomCode}. Redirecting...`,
@@ -74,18 +78,18 @@ export default function DashboardPage() {
       return;
     }
 
-    const roomRef = ref(database, `rooms/${code}`);
+    const roomRef = doc(firestore, `rooms/${code}`);
     try {
-      const snapshot = await get(roomRef);
-      if (snapshot.exists()) {
-        const roomData = snapshot.val() as Room;
+      const roomSnap = await getDoc(roomRef);
+      if (roomSnap.exists()) {
+        const roomData = roomSnap.data() as Room;
         if (roomData.status !== 'waiting') {
           toast({ variant: "destructive", title: "Auction in Progress", description: "This auction has already started or is finished." });
           return;
         }
 
-        const playerRef = ref(database, `rooms/${code}/players/${user.uid}`);
-        await set(playerRef, {
+        const playerRef = doc(firestore, `rooms/${code}/players/${user.uid}`);
+        await setDoc(playerRef, {
           uid: user.uid,
           name: user.displayName || `Player ${Math.floor(Math.random() * 1000)}`,
           photoURL: user.photoURL || "",

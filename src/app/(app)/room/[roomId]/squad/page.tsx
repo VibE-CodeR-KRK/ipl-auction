@@ -7,9 +7,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { PlayerCard } from "@/components/PlayerCard";
 import { players as allPlayers } from "@/lib/players";
-import type { Player, RoomPlayer, Room } from "@/lib/types";
-import { database } from "@/lib/firebase";
-import { ref, onValue } from "firebase/database";
+import type { Player, RoomPlayer } from "@/lib/types";
+import { firestore } from "@/lib/firebase";
+import { doc, onSnapshot } from "firebase/firestore";
 import { Wallet, Shield, Users, Trophy } from "lucide-react";
 
 export default function MySquadPage() {
@@ -17,12 +17,26 @@ export default function MySquadPage() {
   const { roomId } = useParams<{ roomId: string }>();
   const [myPlayer, setMyPlayer] = useState<RoomPlayer | null>(null);
   
+  useEffect(() => {
+    if (!roomId || !user) return;
+    const playerRef = doc(firestore, `rooms/${roomId}/players/${user.uid}`);
+
+    const unsubscribe = onSnapshot(playerRef, (doc) => {
+      if (doc.exists()) {
+        setMyPlayer(doc.data() as RoomPlayer);
+      }
+    });
+
+    return () => unsubscribe();
+  }, [roomId, user]);
+  
   const squadPlayers = myPlayer?.squad?.map(squadPlayer => {
     const fullPlayer = allPlayers.find(p => p.id === squadPlayer.id);
     return { ...fullPlayer, ...squadPlayer };
   }) as (Player & { soldPrice: number })[] || [];
   
   const composition = squadPlayers.reduce((acc, player) => {
+      if (!player.role) return acc;
       if (player.role === "Wicket-Keeper") acc.wk++;
       if (player.role === "Batsman") acc.bat++;
       if (player.role === "All-Rounder") acc.ar++;
@@ -30,17 +44,6 @@ export default function MySquadPage() {
       return acc;
     }, { wk: 0, bat: 0, ar: 0, bwl: 0 });
 
-  useEffect(() => {
-    if (!roomId || !user) return;
-    const playerRef = ref(database, `rooms/${roomId}/players/${user.uid}`);
-
-    const unsubscribe = onValue(playerRef, (snapshot) => {
-      setMyPlayer(snapshot.val() as RoomPlayer);
-    });
-
-    return () => unsubscribe();
-  }, [roomId, user]);
-  
   if (!myPlayer) {
     return <div>Loading your squad...</div>;
   }

@@ -34,7 +34,6 @@ export type Room = {
   code: string;
   hostId: string;
   status: 'waiting' | 'auctioning' | 'finished';
-  players: { [key: string]: RoomPlayer };
   currentPlayerId: string | null;
   currentBid: Bid;
   timerEnd: number | null;

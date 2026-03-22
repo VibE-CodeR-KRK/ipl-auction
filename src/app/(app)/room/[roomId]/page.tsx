@@ -10,8 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { PlayerCard } from "@/components/PlayerCard";
 import { players as allPlayers } from "@/lib/players";
 import type { Player, Room, RoomPlayer } from "@/lib/types";
-import { database } from "@/lib/firebase";
-import { ref, onValue, update, runTransaction } from "firebase/database";
+import { firestore } from "@/lib/firebase";
+import { doc, onSnapshot, updateDoc, runTransaction, collection, setDoc } from "firebase/firestore";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, XCircle } from "lucide-react";
@@ -23,28 +23,39 @@ export default function AuctionRoomPage() {
   const { toast } = useToast();
 
   const [room, setRoom] = useState<Room | null>(null);
+  const [roomUsers, setRoomUsers] = useState<RoomPlayer[]>([]);
   const [currentPlayer, setCurrentPlayer] = useState<Player | null>(null);
   const [timeLeft, setTimeLeft] = useState(0);
 
   const isHost = user?.uid === room?.hostId;
-  const roomUsers = room?.players ? Object.values(room.players) : [];
+  const currentUserData = roomUsers.find(p => p.uid === user?.uid);
 
-  // Subscribe to room data from Realtime Database
+  // Subscribe to room data
   useEffect(() => {
     if (!roomId) return;
-    const roomRef = ref(database, `rooms/${roomId}`);
-    const unsubscribe = onValue(roomRef, (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        setRoom(data);
+    const roomRef = doc(firestore, `rooms/${roomId}`);
+    const unsubscribe = onSnapshot(roomRef, (doc) => {
+      if (doc.exists()) {
+        setRoom(doc.data() as Room);
       } else {
         toast({ variant: "destructive", title: "Room not found." });
         // redirect or handle
       }
     });
-
     return () => unsubscribe();
   }, [roomId, toast]);
+  
+  // Subscribe to players in the room
+  useEffect(() => {
+    if (!roomId) return;
+    const playersRef = collection(firestore, `rooms/${roomId}/players`);
+    const unsubscribe = onSnapshot(playersRef, (snapshot) => {
+        const players = snapshot.docs.map(doc => doc.data() as RoomPlayer);
+        setRoomUsers(players);
+    });
+    return () => unsubscribe();
+  }, [roomId]);
+
 
   // Update current player based on room data
   useEffect(() => {
@@ -60,30 +71,38 @@ export default function AuctionRoomPage() {
   const handleSellPlayer = useCallback(async () => {
     if (!isHost || !room || !roomId || room.status !== 'auctioning') return;
   
-    const roomRef = ref(database, `rooms/${roomId}`);
+    const roomRef = doc(firestore, `rooms/${roomId}`);
     try {
-      await runTransaction(roomRef, (currentData: Room | null) => {
-        if (!currentData) return;
-  
+      await runTransaction(firestore, async (transaction) => {
+        const freshRoomDoc = await transaction.get(roomRef);
+        if (!freshRoomDoc.exists()) throw "Room does not exist!";
+        
+        const currentData = freshRoomDoc.data() as Room;
+
         const timeRemaining = currentData.timerEnd ? currentData.timerEnd - Date.now() : 0;
         if (timeRemaining > 500) return; // Abort if timer isn't up
   
-        const { currentBid, currentPlayerId, players, soldPlayers = {} } = currentData;
+        const { currentBid, currentPlayerId, soldPlayers = {} } = currentData;
         let newAuctionQueue = [...currentData.auctionQueue];
         const playerSold = allPlayers.find(p => p.id === currentPlayerId);
   
         if (currentBid.bidderId && currentPlayerId && playerSold) {
           const winnerId = currentBid.bidderId;
-          const winner = players[winnerId];
-          winner.budget -= currentBid.amount;
-          if (!winner.squad) winner.squad = [];
+          const winnerRef = doc(firestore, `rooms/${roomId}/players/${winnerId}`);
+          const winnerDoc = await transaction.get(winnerRef);
+          if(!winnerDoc.exists()) throw "Winner not found";
+
+          const winnerData = winnerDoc.data() as RoomPlayer;
+          const newBudget = winnerData.budget - currentBid.amount;
           
           const newSquadPlayer = {
             id: playerSold.id,
             name: playerSold.name,
             soldPrice: currentBid.amount,
           };
-          winner.squad.push(newSquadPlayer);
+          const newSquad = [...(winnerData.squad || []), newSquadPlayer];
+          transaction.update(winnerRef, { budget: newBudget, squad: newSquad });
+
           soldPlayers[currentPlayerId] = newSquadPlayer;
         }
   
@@ -91,24 +110,20 @@ export default function AuctionRoomPage() {
   
         if (nextPlayerId) {
           const nextPlayer = allPlayers.find(p => p.id === nextPlayerId)!;
-          return {
-            ...currentData,
+          transaction.update(roomRef, {
             auctionQueue: newAuctionQueue,
             currentPlayerId: nextPlayerId,
             currentBid: { amount: nextPlayer.basePrice, bidderId: null, bidderName: null },
             timerEnd: Date.now() + 15000,
-            players,
-            soldPlayers,
-          };
+            soldPlayers
+          });
         } else {
-          return {
-            ...currentData,
+          transaction.update(roomRef, {
             status: 'finished',
             currentPlayerId: null,
             timerEnd: null,
-            players,
-            soldPlayers,
-          };
+            soldPlayers
+          });
         }
       });
     } catch (error) {
@@ -145,24 +160,22 @@ export default function AuctionRoomPage() {
 
   const handleToggleReady = async () => {
     if (!user || !roomId) return;
-    const playerRef = ref(database, `rooms/${roomId}/players/${user.uid}`);
-    const currentUser = room?.players[user.uid];
-    if (currentUser) {
-        await update(playerRef, { isReady: !currentUser.isReady });
+    const playerRef = doc(firestore, `rooms/${roomId}/players/${user.uid}`);
+    if (currentUserData) {
+        await updateDoc(playerRef, { isReady: !currentUserData.isReady });
     }
   };
   
   const handleStartAuction = async () => {
     if (!isHost || !roomId) return;
     
-    // Shuffle all players
     const playerIds = allPlayers.map(p => p.id);
     const shuffledIds = playerIds.sort(() => 0.5 - Math.random());
     const firstPlayerId = shuffledIds.shift();
     const firstPlayer = allPlayers.find(p => p.id === firstPlayerId)!;
 
-    const roomRef = ref(database, `rooms/${roomId}`);
-    await update(roomRef, { 
+    const roomRef = doc(firestore, `rooms/${roomId}`);
+    await updateDoc(roomRef, { 
         status: 'auctioning',
         auctionQueue: shuffledIds,
         currentPlayerId: firstPlayer.id,
@@ -176,29 +189,28 @@ export default function AuctionRoomPage() {
   };
 
   const handlePlaceBid = async () => {
-    if (!user || !roomId || !room || !currentPlayer || timeLeft <= 0) return;
+    if (!user || !roomId || !room || !currentPlayer || timeLeft <= 0 || !currentUserData) return;
 
     const newBidAmount = room.currentBid.amount + 5;
-    const currentUserData = room.players[user.uid];
 
     if (currentUserData.budget < newBidAmount) {
         toast({ variant: "destructive", title: "Not enough budget", description: "You cannot bid more than your remaining budget." });
         return;
     }
 
-    const roomRef = ref(database, `rooms/${roomId}`);
-    await update(roomRef, {
+    const roomRef = doc(firestore, `rooms/${roomId}`);
+    await updateDoc(roomRef, {
         currentBid: {
             amount: newBidAmount,
             bidderId: user.uid,
-            bidderName: user.displayName
+            bidderName: currentUserData.name
         },
         timerEnd: Date.now() + 15000,
     });
   };
 
 
-  if (!room || !user) {
+  if (!room || !user || !currentUserData) {
     return <div className="flex items-center justify-center h-full"><p>Loading Room...</p></div>;
   }
 
@@ -230,7 +242,7 @@ export default function AuctionRoomPage() {
         </CardContent>
         <CardFooter className="flex flex-col sm:flex-row gap-4">
           <Button className="w-full sm:w-auto" onClick={handleToggleReady}>
-              {room.players[user.uid]?.isReady ? "Set as Not Ready" : "Set as Ready"}
+              {currentUserData?.isReady ? "Set as Not Ready" : "Set as Ready"}
           </Button>
           {isHost && (
             <Button className="w-full sm:w-auto" disabled={!allReady} onClick={handleStartAuction}>
@@ -244,7 +256,7 @@ export default function AuctionRoomPage() {
 
   if (room.status === 'auctioning' && currentPlayer) {
     const highestBidderName = room.currentBid?.bidderName;
-    const canAffordNextBid = room.players[user.uid].budget >= room.currentBid.amount + 5;
+    const canAffordNextBid = currentUserData.budget >= room.currentBid.amount + 5;
     return (
       <div className="space-y-6">
         <PlayerCard player={currentPlayer} />

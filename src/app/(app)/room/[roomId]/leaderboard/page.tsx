@@ -6,9 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Trophy, Wallet, Shield } from "lucide-react";
-import { database } from "@/lib/firebase";
-import { ref, onValue } from "firebase/database";
-import type { RoomPlayer, Room } from "@/lib/types";
+import { firestore } from "@/lib/firebase";
+import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
+import type { RoomPlayer } from "@/lib/types";
 
 export default function LeaderboardPage() {
   const { roomId } = useParams<{ roomId: string }>();
@@ -16,15 +16,12 @@ export default function LeaderboardPage() {
 
   useEffect(() => {
     if (!roomId) return;
-    const roomRef = ref(database, `rooms/${roomId}`);
-    const unsubscribe = onValue(roomRef, (snapshot) => {
-      const roomData = snapshot.val() as Room;
-      if (roomData && roomData.players) {
-        const playersArray = Object.values(roomData.players);
-        // For now, we rank by budget remaining. Higher budget = lower rank.
-        playersArray.sort((a, b) => a.budget - b.budget);
-        setLeaderboard(playersArray);
-      }
+    const playersRef = collection(firestore, `rooms/${roomId}/players`);
+    const q = query(playersRef, orderBy("budget", "desc"));
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const playersArray = snapshot.docs.map(doc => doc.data() as RoomPlayer);
+      setLeaderboard(playersArray);
     });
 
     return () => unsubscribe();
