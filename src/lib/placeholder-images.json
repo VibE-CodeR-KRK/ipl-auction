@@ -41,6 +41,18 @@
       "description": "Portrait of a male cricket wicket-keeper.",
       "imageUrl": "https://picsum.photos/seed/player6/200/200",
       "imageHint": "cricket player"
+    },
+    {
+      "id": "player-7",
+      "description": "Portrait of a male cricket player batting.",
+      "imageUrl": "https://picsum.photos/seed/player7/200/200",
+      "imageHint": "cricket player"
+    },
+    {
+      "id": "player-8",
+      "description": "Portrait of a male cricket player bowling.",
+      "imageUrl": "https://picsum.photos/seed/player8/200/200",
+      "imageHint": "cricket player"
     }
   ]
 }
