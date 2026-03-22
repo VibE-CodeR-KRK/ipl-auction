@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useParams } from "next/navigation";
-import { Gavel, Shield, BarChart2, Users, Share2 } from "lucide-react";
+import { Gavel, Shield, Users, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 
 const navItems = [
   { href: "", label: "Auction", icon: Gavel },
-  { href: "/squad", label: "My Squad", icon: Shield },
-  { href: "/leaderboard", label: "Leaderboard", icon: BarChart2 },
+  { href: "/squad", label: "Squads", icon: Shield },
 ];
 
 export default function RoomLayout({ children }: { children: React.ReactNode }) {
