@@ -8,10 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { PartyPopper, LogIn } from "lucide-react";
-import { doc, setDoc, serverTimestamp, collection, addDoc } from "firebase/firestore";
-import { firestore } from "@/lib/firebase";
+import { database } from "@/lib/firebase";
 import { useAuth } from "@/hooks/useAuth";
-
+import { ref, set, get } from "firebase/database";
+import { generateRoomCode } from "@/lib/utils";
+import type { Room } from "@/lib/types";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -21,70 +22,85 @@ export default function DashboardPage() {
 
   const handleCreateRoom = async () => {
     if (!user) {
-        toast({ variant: "destructive", title: "You must be logged in to create a room." });
-        return;
+      toast({ variant: "destructive", title: "You must be logged in to create a room." });
+      return;
     }
-    try {
-        const roomRef = await addDoc(collection(firestore, "rooms"), {
-            hostId: user.uid,
-            status: "lobby",
-            createdAt: serverTimestamp(),
-            currentPlayerId: null,
-            currentBid: 0,
-            currentBidderId: null,
-            timerEndsAt: null,
-        });
+    const newRoomCode = generateRoomCode();
+    const roomRef = ref(database, `rooms/${newRoomCode}`);
 
-        // Add host as the first user in the room
-        await setDoc(doc(firestore, "rooms", roomRef.id, "users", user.uid), {
-            displayName: user.displayName || "Host",
-            photoURL: user.photoURL || "",
-            isReady: false,
-            budget: 10000, // 100 Crore
-        });
-        
-        toast({
-            title: "Room Created!",
-            description: `Your new room code is ${roomRef.id}. Redirecting...`,
-        });
-        router.push(`/room/${roomRef.id}`);
+    const newRoom: Room = {
+      code: newRoomCode,
+      hostId: user.uid,
+      status: 'waiting',
+      players: {
+        [user.uid]: {
+          uid: user.uid,
+          name: user.displayName || 'Host',
+          photoURL: user.photoURL || '',
+          budget: 10000,
+          squad: [],
+          isReady: false,
+        }
+      },
+      currentPlayerId: null,
+      currentBid: { amount: 0, bidderId: null, bidderName: null },
+      timerEnd: null,
+      auctionQueue: [],
+      soldPlayers: {},
+    };
+
+    try {
+      await set(roomRef, newRoom);
+      toast({
+        title: "Room Created!",
+        description: `Your new room code is ${newRoomCode}. Redirecting...`,
+      });
+      router.push(`/room/${newRoomCode}`);
     } catch (error) {
-        console.error("Error creating room: ", error);
-        toast({ variant: "destructive", title: "Failed to create room." });
+      console.error("Error creating room: ", error);
+      toast({ variant: "destructive", title: "Failed to create room." });
     }
   };
 
   const handleJoinRoom = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) {
-        toast({ variant: "destructive", title: "You must be logged in to join a room." });
-        return;
+      toast({ variant: "destructive", title: "You must be logged in to join a room." });
+      return;
     }
-    if (roomCode.trim().length >= 6) {
-      // Add user to the room's subcollection
-      try {
-        await setDoc(doc(firestore, "rooms", roomCode, "users", user.uid), {
-          displayName: user.displayName || `Player ${Math.floor(Math.random()*1000)}`,
-          photoURL: user.photoURL || "",
-          isReady: false,
-          budget: 10000,
-        }, { merge: true }); // Merge to not overwrite existing room data if they are rejoining
+    const code = roomCode.trim().toUpperCase();
+    if (code.length !== 6) {
+      toast({ variant: "destructive", title: "Invalid Code", description: "Room codes must be 6 characters long." });
+      return;
+    }
 
-        toast({
-          title: "Joining Room...",
-          description: `Attempting to join room ${roomCode}.`,
+    const roomRef = ref(database, `rooms/${code}`);
+    try {
+      const snapshot = await get(roomRef);
+      if (snapshot.exists()) {
+        const roomData = snapshot.val() as Room;
+        if (roomData.status !== 'waiting') {
+          toast({ variant: "destructive", title: "Auction in Progress", description: "This auction has already started or is finished." });
+          return;
+        }
+
+        const playerRef = ref(database, `rooms/${code}/players/${user.uid}`);
+        await set(playerRef, {
+          uid: user.uid,
+          name: user.displayName || `Player ${Math.floor(Math.random() * 1000)}`,
+          photoURL: user.photoURL || "",
+          budget: 10000,
+          squad: [],
+          isReady: false,
         });
-        router.push(`/room/${roomCode}`);
-      } catch (error) {
-        console.error("Error joining room: ", error);
-        toast({ variant: "destructive", title: "Failed to join room.", description: "The room may not exist or there was a network issue." });
+
+        router.push(`/room/${code}`);
+      } else {
+        toast({ variant: "destructive", title: "Room Not Found", description: "The room code you entered does not exist." });
       }
-    } else {
-      toast({
-        variant: "destructive",
-        title: "Invalid Code",
-        description: "Room codes must be valid.",
-      });
+    } catch (error) {
+      console.error("Error joining room: ", error);
+      toast({ variant: "destructive", title: "Failed to join room.", description: "There was a network issue." });
     }
   };
 
@@ -123,7 +139,7 @@ export default function DashboardPage() {
                 Join an Existing Room
               </CardTitle>
               <CardDescription>
-                Enter the room code you received from a friend.
+                Enter the 6-character room code you received.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex-grow space-y-4">
@@ -131,10 +147,12 @@ export default function DashboardPage() {
                 <Label htmlFor="room-code">Room Code</Label>
                 <Input
                   id="room-code"
-                  placeholder="e.g., AB12CD"
+                  placeholder="e.g., AX92KL"
                   value={roomCode}
                   onChange={(e) => setRoomCode(e.target.value)}
                   required
+                  maxLength={6}
+                  className="uppercase"
                 />
               </div>
             </CardContent>

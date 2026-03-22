@@ -23,7 +23,7 @@ export default function RoomLayout({ children }: { children: React.ReactNode }) 
     navigator.clipboard.writeText(roomId);
     toast({
       title: "Room Code Copied!",
-      description: `Share the code "${roomId}" with your friends.`,
+      description: `Share the code "${roomId}" with your friends to join.`,
     });
   };
 
@@ -34,7 +34,7 @@ export default function RoomLayout({ children }: { children: React.ReactNode }) 
           <h1 className="text-3xl font-headline font-bold">Auction Room</h1>
           <div className="flex items-center gap-2 text-foreground/70">
             <Users className="w-4 h-4" />
-            <span>Room Code: <span className="font-bold text-primary">{roomId}</span></span>
+            <span>Room Code: <span className="font-mono font-bold text-primary tracking-widest">{roomId}</span></span>
           </div>
         </div>
         <Button onClick={handleShare} variant="outline">
@@ -53,7 +53,7 @@ export default function RoomLayout({ children }: { children: React.ReactNode }) 
                 <Button
                   key={item.label}
                   asChild
-                  variant={isActive ? "default" : "ghost"}
+                  variant={isActive ? "secondary" : "ghost"}
                   className="justify-start w-full"
                 >
                   <Link href={href}>
