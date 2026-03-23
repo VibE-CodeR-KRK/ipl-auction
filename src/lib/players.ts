@@ -171,5 +171,32 @@ export const players: Player[] = [
   { id: '148', name: 'AM Ghazanfar', team: 'Mumbai Indians', role: 'Bowler', country: 'Afghanistan', basePrice: 25, age: 19, description: 'Right-arm offbreak and legbreak bowler.' },
   { id: '149', name: 'Mayank Markande', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 28, description: 'Legbreak bowler.' },
   { id: '150', name: 'Mohd Izhar', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 21, description: 'Left-arm medium bowler.' },
-  { id: '151', name: 'Raghu Sharma', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 32, description: 'Legbreak bowler.' }
+  { id: '151', name: 'Raghu Sharma', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 32, description: 'Legbreak bowler.' },
+
+  // Punjab Kings
+  { id: '152', name: 'Shreyas Iyer', team: 'Punjab Kings', role: 'Batsman', country: 'India', basePrice: 25, age: 30, description: 'Captain and right-handed top order batsman.' },
+  { id: '153', name: 'Priyansh Arya', team: 'Punjab Kings', role: 'Batsman', country: 'India', basePrice: 25, age: 24, description: 'Left-handed opening batsman.' },
+  { id: '154', name: 'Pyla Avinash', team: 'Punjab Kings', role: 'Batsman', country: 'India', basePrice: 25, age: 25, description: 'Right-handed batsman who bowls right-arm medium fast.' },
+  { id: '155', name: 'Harnoor Singh', team: 'Punjab Kings', role: 'Batsman', country: 'India', basePrice: 25, age: 22, description: 'Left-handed batsman who bowls legbreak.' },
+  { id: '156', name: 'Prabhsimran Singh', team: 'Punjab Kings', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 25, description: 'Right-handed wicketkeeper batsman.' },
+  { id: '157', name: 'Vishnu Vinod', team: 'Punjab Kings', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 31, description: 'Right-handed wicketkeeper batsman.' },
+  { id: '158', name: 'Nehal Wadhera', team: 'Punjab Kings', role: 'Batsman', country: 'India', basePrice: 25, age: 25, description: 'Left-handed top order batsman.' },
+  { id: '159', name: 'Azmatullah Omarzai', team: 'Punjab Kings', role: 'All-Rounder', country: 'Afghanistan', basePrice: 25, age: 25, description: 'Right-handed allrounder who bowls right-arm medium fast.' },
+  { id: '160', name: 'Cooper Connolly', team: 'Punjab Kings', role: 'All-Rounder', country: 'Australia', basePrice: 25, age: 22, description: 'Left-handed batting allrounder who bowls slow left-arm orthodox.' },
+  { id: '161', name: 'Marco Jansen', team: 'Punjab Kings', role: 'All-Rounder', country: 'South Africa', basePrice: 25, age: 25, description: 'Right-handed bowling allrounder who bowls left-arm fast.' },
+  { id: '162', name: 'Musheer Khan', team: 'Punjab Kings', role: 'All-Rounder', country: 'India', basePrice: 25, age: 20, description: 'Right-handed allrounder who bowls slow left-arm orthodox.' },
+  { id: '163', name: 'Mitchell Owen', team: 'Punjab Kings', role: 'All-Rounder', country: 'Australia', basePrice: 25, age: 24, description: 'Right-handed allrounder who bowls right-arm medium.' },
+  { id: '164', name: 'Shashank Singh', team: 'Punjab Kings', role: 'All-Rounder', country: 'India', basePrice: 25, age: 33, description: 'Right-handed batting allrounder.' },
+  { id: '165', name: 'Marcus Stoinis', team: 'Punjab Kings', role: 'All-Rounder', country: 'Australia', basePrice: 25, age: 36, description: 'Right-handed batting allrounder who bowls right-arm medium.' },
+  { id: '166', name: 'Suryansh Shedge', team: 'Punjab Kings', role: 'All-Rounder', country: 'India', basePrice: 25, age: 22, description: 'Right-handed batting allrounder who bowls right-arm medium fast.' },
+  { id: '167', name: 'Arshdeep Singh', team: 'Punjab Kings', role: 'Bowler', country: 'India', basePrice: 25, age: 26, description: 'Left-arm medium-fast bowler.' },
+  { id: '168', name: 'Xavier Bartlett', team: 'Punjab Kings', role: 'Bowler', country: 'Australia', basePrice: 25, age: 26, description: 'Right-arm fast-medium bowler.' },
+  { id: '169', name: 'Yuzvendra Chahal', team: 'Punjab Kings', role: 'Bowler', country: 'India', basePrice: 25, age: 35, description: 'Legbreak googly bowler.' },
+  { id: '170', name: 'Praveen Dubey', team: 'Punjab Kings', role: 'Bowler', country: 'India', basePrice: 25, age: 32, description: 'Legbreak googly bowler.' },
+  { id: '171', name: 'Ben Dwarshuis', team: 'Punjab Kings', role: 'Bowler', country: 'Australia', basePrice: 25, age: 31, description: 'Left-arm fast-medium bowler.' },
+  { id: '172', name: 'Lockie Ferguson', team: 'Punjab Kings', role: 'Bowler', country: 'New Zealand', basePrice: 25, age: 34, description: 'Right-arm fast bowler.' },
+  { id: '173', name: 'Harpreet Brar', team: 'Punjab Kings', role: 'Bowler', country: 'India', basePrice: 25, age: 30, description: 'Slow left-arm orthodox bowler.' },
+  { id: '174', name: 'Vishal Nishad', team: 'Punjab Kings', role: 'Bowler', country: 'India', basePrice: 25, age: 20, description: 'Legbreak bowler.' },
+  { id: '175', name: 'Vijaykumar Vyshak', team: 'Punjab Kings', role: 'Bowler', country: 'India', basePrice: 25, age: 28, description: 'Right-arm medium bowler.' },
+  { id: '176', name: 'Yash Thakur', team: 'Punjab Kings', role: 'Bowler', country: 'India', basePrice: 25, age: 26, description: 'Right-arm fast-medium bowler.' }
 ];
