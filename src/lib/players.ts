@@ -253,5 +253,32 @@ export const players: Player[] = [
   { id: '224', name: 'Suyash Sharma', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 22, description: 'Legbreak googly bowler.' },
   { id: '225', name: 'Swapnil Singh', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 34, description: 'Slow left-arm orthodox bowler.' },
   { id: '226', name: 'Nuwan Thushara', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'Sri Lanka', basePrice: 25, age: 31, description: 'Right-arm medium-fast bowler.' },
-  { id: '227', name: 'Yash Dayal', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 27, description: 'Left-arm medium-fast bowler.' }
+  { id: '227', name: 'Yash Dayal', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 27, description: 'Left-arm medium-fast bowler.' },
+  
+  // Sunrisers Hyderabad
+  { id: '228', name: 'Ishan Kishan', team: 'Sunrisers Hyderabad', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 27, description: 'Captain and left-handed wicketkeeper batsman who bowls right-arm offbreak and legbreak.' },
+  { id: '229', name: 'Salil Arora', team: 'Sunrisers Hyderabad', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 23, description: 'Right-handed wicketkeeper batsman.' },
+  { id: '230', name: 'Travis Head', team: 'Sunrisers Hyderabad', role: 'Batsman', country: 'Australia', basePrice: 25, age: 31, description: 'Left-handed middle order batsman who bowls right-arm offbreak.' },
+  { id: '231', name: 'Heinrich Klaasen', team: 'Sunrisers Hyderabad', role: 'Wicket-Keeper', country: 'South Africa', basePrice: 25, age: 34, description: 'Right-handed wicketkeeper batsman who bowls right-arm offbreak.' },
+  { id: '232', name: 'Ravichandran Smaran', team: 'Sunrisers Hyderabad', role: 'Batsman', country: 'India', basePrice: 25, age: 22, description: 'Left-handed batsman who bowls right-arm offbreak.' },
+  { id: '233', name: 'Aniket Verma', team: 'Sunrisers Hyderabad', role: 'Batsman', country: 'India', basePrice: 25, age: 23, description: 'Right-handed batsman who bowls right-arm medium fast.' },
+  { id: '234', name: 'Abhishek Sharma', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'India', basePrice: 25, age: 25, description: 'Left-handed batting allrounder who bowls slow left-arm orthodox.' },
+  { id: '235', name: 'Brydon Carse', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'England', basePrice: 25, age: 30, description: 'Right-handed bowling allrounder who bowls right-arm fast medium.' },
+  { id: '236', name: 'Harsh Dubey', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'India', basePrice: 25, age: 23, description: 'Left-handed bowling allrounder who bowls slow left-arm orthodox.' },
+  { id: '237', name: 'Krains Fuletra', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'India', basePrice: 25, age: 21, description: 'Right-handed bowling allrounder who bowls left-arm wrist spin.' },
+  { id: '238', name: 'Liam Livingstone', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'England', basePrice: 25, age: 32, description: 'Right-handed batting allrounder who bowls right-arm offbreak and legbreak.' },
+  { id: '239', name: 'Kamindu Mendis', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'Sri Lanka', basePrice: 25, age: 27, description: 'Left-handed allrounder who bowls right-arm offbreak and slow left-arm orthodox.' },
+  { id: '240', name: 'Nitish Kumar Reddy', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'India', basePrice: 25, age: 22, description: 'Right-handed batting allrounder who bowls right-arm medium fast.' },
+  { id: '241', name: 'Harshal Patel', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'India', basePrice: 25, age: 34, description: 'Right-handed bowling allrounder who bowls right-arm medium.' },
+  { id: '242', name: 'Shivam Mavi', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'India', basePrice: 25, age: 26, description: 'Right-handed bowling allrounder who bowls right-arm fast medium.' },
+  { id: '243', name: 'Shivang Kumar', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'India', basePrice: 25, age: 23, description: 'Right-handed bowling allrounder who bowls left-arm wrist spin.' },
+  { id: '244', name: 'Jack Edwards', team: 'Sunrisers Hyderabad', role: 'All-Rounder', country: 'Australia', basePrice: 25, age: 25, description: 'Right-handed allrounder who bowls right-arm medium.' },
+  { id: '245', name: 'Amit Kumar', team: 'Sunrisers Hyderabad', role: 'Bowler', country: 'India', basePrice: 25, age: 23, description: 'Legbreak googly bowler.' },
+  { id: '246', name: 'Pat Cummins', team: 'Sunrisers Hyderabad', role: 'Bowler', country: 'Australia', basePrice: 25, age: 32, description: 'Right-arm fast bowler.' },
+  { id: '247', name: 'Praful Hinge', team: 'Sunrisers Hyderabad', role: 'Bowler', country: 'India', basePrice: 25, age: 23, description: 'Right-arm medium-fast bowler.' },
+  { id: '248', name: 'Eshan Malinga', team: 'Sunrisers Hyderabad', role: 'Bowler', country: 'Sri Lanka', basePrice: 25, age: 24, description: 'Right-arm fast-medium bowler.' },
+  { id: '249', name: 'Sakib Hussain', team: 'Sunrisers Hyderabad', role: 'Bowler', country: 'India', basePrice: 25, age: 20, description: 'Right-arm medium bowler.' },
+  { id: '250', name: 'Onkar Tarmale', team: 'Sunrisers Hyderabad', role: 'Bowler', country: 'India', basePrice: 25, age: 23, description: 'Right-arm fast bowler.' },
+  { id: '251', name: 'Jaydev Unadkat', team: 'Sunrisers Hyderabad', role: 'Bowler', country: 'India', basePrice: 25, age: 34, description: 'Left-arm medium bowler.' },
+  { id: '252', name: 'Zeeshan Ansari', team: 'Sunrisers Hyderabad', role: 'Bowler', country: 'India', basePrice: 25, age: 25, description: 'Legbreak googly bowler.' }
 ];
