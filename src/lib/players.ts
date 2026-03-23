@@ -10,6 +10,7 @@ export interface Player {
 }
 
 export const players: Player[] = [
+  // Chennai Super Kings
   { id: '1', name: 'Ruturaj Gaikwad', team: 'Chennai Super Kings', role: 'Batsman', country: 'India', basePrice: 25, age: 28, description: 'Captain and right-handed opening batsman.' },
   { id: '2', name: 'Dewald Brevis', team: 'Chennai Super Kings', role: 'Batsman', country: 'South Africa', basePrice: 25, age: 22, description: 'Right-handed middle order batter, known as \'Baby AB\'.' },
   { id: '3', name: 'MS Dhoni', team: 'Chennai Super Kings', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 44, description: 'Legendary right-handed wicketkeeper batsman.' },
@@ -35,4 +36,31 @@ export const players: Player[] = [
   { id: '23', name: 'Mukesh Choudhary', team: 'Chennai Super Kings', role: 'Bowler', country: 'India', basePrice: 25, age: 29, description: 'Left-arm medium bowler.' },
   { id: '24', name: 'Noor Ahmad', team: 'Chennai Super Kings', role: 'Bowler', country: 'Afghanistan', basePrice: 25, age: 20, description: 'Left-arm wrist spin bowler.' },
   { id: '25', name: 'Nathan Ellis', team: 'Chennai Super Kings', role: 'Bowler', country: 'Australia', basePrice: 25, age: 31, description: 'Right-arm fast-medium bowler.' },
+
+  // Delhi Capitals
+  { id: '26', name: 'Abishek Porel', team: 'Delhi Capitals', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 23, description: 'Left-handed wicketkeeper batsman.' },
+  { id: '27', name: 'Ben Duckett', team: 'Delhi Capitals', role: 'Wicket-Keeper', country: 'England', basePrice: 25, age: 31, description: 'Left-handed wicketkeeper batsman who can bowl offbreak.' },
+  { id: '28', name: 'David Miller', team: 'Delhi Capitals', role: 'Batsman', country: 'South Africa', basePrice: 25, age: 36, description: 'Left-handed middle order batsman.' },
+  { id: '29', name: 'Karun Nair', team: 'Delhi Capitals', role: 'Batsman', country: 'India', basePrice: 25, age: 33, description: 'Right-handed top order batsman.' },
+  { id: '30', name: 'Pathum Nissanka', team: 'Delhi Capitals', role: 'Batsman', country: 'Sri Lanka', basePrice: 25, age: 27, description: 'Right-handed top order batsman.' },
+  { id: '31', name: 'Sahil Parakh', team: 'Delhi Capitals', role: 'Batsman', country: 'India', basePrice: 25, age: 18, description: 'Young left-handed top order batsman.' },
+  { id: '32', name: 'KL Rahul', team: 'Delhi Capitals', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 33, description: 'Right-handed wicketkeeper batsman.' },
+  { id: '33', name: 'Nitish Rana', team: 'Delhi Capitals', role: 'Batsman', country: 'India', basePrice: 25, age: 31, description: 'Left-handed middle order batsman.' },
+  { id: '34', name: 'Prithvi Shaw', team: 'Delhi Capitals', role: 'Batsman', country: 'India', basePrice: 25, age: 26, description: 'Right-handed opening batsman.' },
+  { id: '35', name: 'Tristan Stubbs', team: 'Delhi Capitals', role: 'Wicket-Keeper', country: 'South Africa', basePrice: 25, age: 25, description: 'Right-handed wicketkeeper batsman.' },
+  { id: '36', name: 'Axar Patel', team: 'Delhi Capitals', role: 'All-Rounder', country: 'India', basePrice: 25, age: 31, description: 'Captain and left-handed allrounder who bowls slow left-arm orthodox.' },
+  { id: '37', name: 'Ajay Mandal', team: 'Delhi Capitals', role: 'All-Rounder', country: 'India', basePrice: 25, age: 29, description: 'Left-handed allrounder who bowls slow left-arm orthodox.' },
+  { id: '38', name: 'Sameer Rizvi', team: 'Delhi Capitals', role: 'All-Rounder', country: 'India', basePrice: 25, age: 21, description: 'Right-handed allrounder who bowls offbreak.' },
+  { id: '39', name: 'Ashutosh Sharma', team: 'Delhi Capitals', role: 'All-Rounder', country: 'India', basePrice: 25, age: 27, description: 'Right-handed batting allrounder.' },
+  { id: '40', name: 'Madhav Tiwari', team: 'Delhi Capitals', role: 'All-Rounder', country: 'India', basePrice: 25, age: 22, description: 'Right-handed allrounder who bowls medium fast.' },
+  { id: '41', name: 'Auqib Nabi', team: 'Delhi Capitals', role: 'Bowler', country: 'India', basePrice: 25, age: 29, description: 'Right-arm medium bowler.' },
+  { id: '42', name: 'Dushmantha Chameera', team: 'Delhi Capitals', role: 'Bowler', country: 'Sri Lanka', basePrice: 25, age: 33, description: 'Right-arm fast bowler.' },
+  { id: '43', name: 'Kyle Jamieson', team: 'Delhi Capitals', role: 'Bowler', country: 'New Zealand', basePrice: 25, age: 30, description: 'Right-arm fast-medium bowler.' },
+  { id: '44', name: 'Kuldeep Yadav', team: 'Delhi Capitals', role: 'Bowler', country: 'India', basePrice: 25, age: 30, description: 'Left-arm wrist spin bowler.' },
+  { id: '45', name: 'Mukesh Kumar', team: 'Delhi Capitals', role: 'Bowler', country: 'India', basePrice: 25, age: 32, description: 'Right-arm medium bowler.' },
+  { id: '46', name: 'T Natarajan', team: 'Delhi Capitals', role: 'Bowler', country: 'India', basePrice: 25, age: 34, description: 'Left-arm medium bowler.' },
+  { id: '47', name: 'Lungi Ngidi', team: 'Delhi Capitals', role: 'Bowler', country: 'South Africa', basePrice: 25, age: 29, description: 'Right-arm fast-medium bowler.' },
+  { id: '48', name: 'Vipraj Nigam', team: 'Delhi Capitals', role: 'Bowler', country: 'India', basePrice: 25, age: 21, description: 'Legbreak bowler.' },
+  { id: '49', name: 'Mitchell Starc', team: 'Delhi Capitals', role: 'Bowler', country: 'Australia', basePrice: 25, age: 35, description: 'Left-arm fast bowler.' },
+  { id: '50', name: 'Tripurana Vijay', team: 'Delhi Capitals', role: 'Bowler', country: 'India', basePrice: 25, age: 24, description: 'Right-arm offbreak bowler.' },
 ];
