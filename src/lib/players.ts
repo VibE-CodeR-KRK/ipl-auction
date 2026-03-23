@@ -63,7 +63,7 @@ export const players: Player[] = [
   { id: '48', name: 'Vipraj Nigam', team: 'Delhi Capitals', role: 'Bowler', country: 'India', basePrice: 25, age: 21, description: 'Legbreak bowler.' },
   { id: '49', name: 'Mitchell Starc', team: 'Delhi Capitals', role: 'Bowler', country: 'Australia', basePrice: 25, age: 35, description: 'Left-arm fast bowler.' },
   { id: '50', name: 'Tripurana Vijay', team: 'Delhi Capitals', role: 'Bowler', country: 'India', basePrice: 25, age: 24, description: 'Right-arm offbreak bowler.' },
-  
+
   // Gujarat Titans
   { id: '51', name: 'Shubman Gill', team: 'Gujarat Titans', role: 'Batsman', country: 'India', basePrice: 25, age: 26, description: 'Captain and right-handed opening batsman.' },
   { id: '52', name: 'Anuj Rawat', team: 'Gujarat Titans', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 26, description: 'Left-handed wicketkeeper batsman.' },
@@ -118,7 +118,7 @@ export const players: Player[] = [
   { id: '99', name: 'Varun Chakravarthy', team: 'Kolkata Knight Riders', role: 'Bowler', country: 'India', basePrice: 25, age: 34, description: 'Legbreak googly bowler.' },
   { id: '100', name: 'Akash Deep', team: 'Kolkata Knight Riders', role: 'Bowler', country: 'India', basePrice: 25, age: 28, description: 'Right-arm fast-medium bowler.' },
   { id: '101', name: 'Mustafizur Rahman', team: 'Kolkata Knight Riders', role: 'Bowler', country: 'Bangladesh', basePrice: 25, age: 30, description: 'Left-arm fast-medium bowler.' },
-  
+
   // Lucknow Super Giants
   { id: '102', name: 'Rishabh Pant', team: 'Lucknow Super Giants', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 28, description: 'Captain and wicketkeeper batsman.' },
   { id: '103', name: 'Abdul Samad', team: 'Lucknow Super Giants', role: 'Batsman', country: 'India', basePrice: 25, age: 24, description: 'Right-handed batsman who bowls legbreak.' },
@@ -144,5 +144,32 @@ export const players: Player[] = [
   { id: '123', name: 'Manimaran Siddharth', team: 'Lucknow Super Giants', role: 'Bowler', country: 'India', basePrice: 25, age: 27, description: 'Slow left-arm orthodox bowler.' },
   { id: '124', name: 'Arjun Tendulkar', team: 'Lucknow Super Giants', role: 'Bowler', country: 'India', basePrice: 25, age: 26, description: 'Left-arm medium-fast bowler.' },
   { id: '125', name: 'Naman Tiwari', team: 'Lucknow Super Giants', role: 'Bowler', country: 'India', basePrice: 25, age: 20, description: 'Left-arm medium-fast bowler.' },
-  { id: '126', name: 'Mayank Yadav', team: 'Lucknow Super Giants', role: 'Bowler', country: 'India', basePrice: 25, age: 23, description: 'Right-arm fast bowler.' }
+  { id: '126', name: 'Mayank Yadav', team: 'Lucknow Super Giants', role: 'Bowler', country: 'India', basePrice: 25, age: 23, description: 'Right-arm fast bowler.' },
+  
+  // Mumbai Indians
+  { id: '127', name: 'Quinton de Kock', team: 'Mumbai Indians', role: 'Wicket-Keeper', country: 'South Africa', basePrice: 25, age: 32, description: 'Left-handed wicketkeeper batsman.' },
+  { id: '128', name: 'Danish Malewar', team: 'Mumbai Indians', role: 'Batsman', country: 'India', basePrice: 25, age: 22, description: 'Right-handed top order batsman who bowls legbreak.' },
+  { id: '129', name: 'Robin Minz', team: 'Mumbai Indians', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 23, description: 'Left-handed wicketkeeper batsman who bowls slow left-arm orthodox.' },
+  { id: '130', name: 'Ryan Rickelton', team: 'Mumbai Indians', role: 'Wicket-Keeper', country: 'South Africa', basePrice: 25, age: 29, description: 'Left-handed wicketkeeper batsman.' },
+  { id: '131', name: 'Sherfane Rutherford', team: 'Mumbai Indians', role: 'Batsman', country: 'West Indies', basePrice: 25, age: 27, description: 'Left-handed middle order batsman who bowls right-arm fast medium.' },
+  { id: '132', name: 'Rohit Sharma', team: 'Mumbai Indians', role: 'Batsman', country: 'India', basePrice: 25, age: 38, description: 'Right-handed top order batsman who bowls right-arm offbreak.' },
+  { id: '133', name: 'Suryakumar Yadav', team: 'Mumbai Indians', role: 'Batsman', country: 'India', basePrice: 25, age: 35, description: 'Right-handed batsman who bowls right-arm medium and offbreak.' },
+  { id: '134', name: 'Hardik Pandya', team: 'Mumbai Indians', role: 'All-Rounder', country: 'India', basePrice: 25, age: 32, description: 'Captain and right-handed allrounder who bowls right-arm medium fast.' },
+  { id: '135', name: 'Atharva Ankolekar', team: 'Mumbai Indians', role: 'All-Rounder', country: 'India', basePrice: 25, age: 25, description: 'Left-handed allrounder who bowls slow left-arm orthodox.' },
+  { id: '136', name: 'Raj Bawa', team: 'Mumbai Indians', role: 'All-Rounder', country: 'India', basePrice: 25, age: 23, description: 'Left-handed allrounder who bowls right-arm medium fast.' },
+  { id: '137', name: 'Corbin Bosch', team: 'Mumbai Indians', role: 'All-Rounder', country: 'South Africa', basePrice: 25, age: 31, description: 'Right-handed allrounder who bowls right-arm fast medium.' },
+  { id: '138', name: 'Will Jacks', team: 'Mumbai Indians', role: 'All-Rounder', country: 'England', basePrice: 25, age: 26, description: 'Right-handed batting allrounder who bowls right-arm offbreak.' },
+  { id: '139', name: 'Mayank Rawat', team: 'Mumbai Indians', role: 'All-Rounder', country: 'India', basePrice: 25, age: 25, description: 'Right-handed allrounder who bowls right-arm offbreak.' },
+  { id: '140', name: 'Naman Dhir', team: 'Mumbai Indians', role: 'All-Rounder', country: 'India', basePrice: 25, age: 25, description: 'Right-handed allrounder who bowls right-arm offbreak.' },
+  { id: '141', name: 'Mitchell Santner', team: 'Mumbai Indians', role: 'All-Rounder', country: 'New Zealand', basePrice: 25, age: 33, description: 'Left-handed bowling allrounder who bowls slow left-arm orthodox.' },
+  { id: '142', name: 'Shardul Thakur', team: 'Mumbai Indians', role: 'All-Rounder', country: 'India', basePrice: 25, age: 34, description: 'Right-handed bowling allrounder who bowls right-arm medium.' },
+  { id: '143', name: 'Tilak Varma', team: 'Mumbai Indians', role: 'All-Rounder', country: 'India', basePrice: 25, age: 23, description: 'Left-handed batting allrounder who bowls right-arm offbreak.' },
+  { id: '144', name: 'Ashwani Kumar', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 24, description: 'Left-arm medium bowler.' },
+  { id: '145', name: 'Trent Boult', team: 'Mumbai Indians', role: 'Bowler', country: 'New Zealand', basePrice: 25, age: 36, description: 'Left-arm fast-medium bowler.' },
+  { id: '146', name: 'Jasprit Bumrah', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 31, description: 'Right-arm fast bowler.' },
+  { id: '147', name: 'Deepak Chahar', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 33, description: 'Right-arm medium bowler.' },
+  { id: '148', name: 'AM Ghazanfar', team: 'Mumbai Indians', role: 'Bowler', country: 'Afghanistan', basePrice: 25, age: 19, description: 'Right-arm offbreak and legbreak bowler.' },
+  { id: '149', name: 'Mayank Markande', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 28, description: 'Legbreak bowler.' },
+  { id: '150', name: 'Mohd Izhar', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 21, description: 'Left-arm medium bowler.' },
+  { id: '151', name: 'Raghu Sharma', team: 'Mumbai Indians', role: 'Bowler', country: 'India', basePrice: 25, age: 32, description: 'Legbreak bowler.' }
 ];
