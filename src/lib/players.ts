@@ -226,5 +226,32 @@ export const players: Player[] = [
   { id: '199', name: 'Sandeep Sharma', team: 'Rajasthan Royals', role: 'Bowler', country: 'India', basePrice: 25, age: 32, description: 'Right-arm medium bowler.' },
   { id: '200', name: 'Kuldeep Sen', team: 'Rajasthan Royals', role: 'Bowler', country: 'India', basePrice: 25, age: 29, description: 'Right-arm fast bowler.' },
   { id: '201', name: 'Yash Raj Punja', team: 'Rajasthan Royals', role: 'Bowler', country: 'India', basePrice: 25, age: 19, description: 'Legbreak googly bowler.' },
-  { id: '202', name: 'Yudhvir Singh', team: 'Rajasthan Royals', role: 'Bowler', country: 'India', basePrice: 25, age: 28, description: 'Right-arm medium fast bowler.' }
+  { id: '202', name: 'Yudhvir Singh', team: 'Rajasthan Royals', role: 'Bowler', country: 'India', basePrice: 25, age: 28, description: 'Right-arm medium fast bowler.' },
+  
+  // Royal Challengers Bengaluru
+  { id: '203', name: 'Rajat Patidar', team: 'Royal Challengers Bengaluru', role: 'Batsman', country: 'India', basePrice: 25, age: 32, description: 'Captain and right-handed top order batsman.' },
+  { id: '204', name: 'Jordan Cox', team: 'Royal Challengers Bengaluru', role: 'Wicket-Keeper', country: 'England', basePrice: 25, age: 25, description: 'Right-handed wicketkeeper batsman.' },
+  { id: '205', name: 'Tim David', team: 'Royal Challengers Bengaluru', role: 'Batsman', country: 'Australia', basePrice: 25, age: 29, description: 'Right-handed middle order batsman.' },
+  { id: '206', name: 'Virat Kohli', team: 'Royal Challengers Bengaluru', role: 'Batsman', country: 'India', basePrice: 25, age: 37, description: 'Right-handed top order batsman.' },
+  { id: '207', name: 'Devdutt Padikkal', team: 'Royal Challengers Bengaluru', role: 'Batsman', country: 'India', basePrice: 25, age: 25, description: 'Left-handed top order batsman.' },
+  { id: '208', name: 'Phil Salt', team: 'Royal Challengers Bengaluru', role: 'Wicket-Keeper', country: 'England', basePrice: 25, age: 29, description: 'Right-handed wicketkeeper batsman.' },
+  { id: '209', name: 'Jitesh Sharma', team: 'Royal Challengers Bengaluru', role: 'Wicket-Keeper', country: 'India', basePrice: 25, age: 32, description: 'Right-handed wicketkeeper batsman.' },
+  { id: '210', name: 'Jacob Bethell', team: 'Royal Challengers Bengaluru', role: 'All-Rounder', country: 'England', basePrice: 25, age: 22, description: 'Left-handed batting allrounder who bowls slow left-arm orthodox.' },
+  { id: '211', name: 'Kanishk Chouhan', team: 'Royal Challengers Bengaluru', role: 'All-Rounder', country: 'India', basePrice: 25, age: 19, description: 'Right-handed bowling allrounder who bowls right-arm offbreak.' },
+  { id: '212', name: 'Venkatesh Iyer', team: 'Royal Challengers Bengaluru', role: 'All-Rounder', country: 'India', basePrice: 25, age: 30, description: 'Left-handed allrounder who bowls right-arm medium.' },
+  { id: '213', name: 'Vihaan Malhotra', team: 'Royal Challengers Bengaluru', role: 'All-Rounder', country: 'India', basePrice: 25, age: 18, description: 'Left-handed batting allrounder who bowls right-arm offbreak.' },
+  { id: '214', name: 'Mangesh Yadav', team: 'Royal Challengers Bengaluru', role: 'All-Rounder', country: 'India', basePrice: 25, age: 23, description: 'Left-handed allrounder who bowls left-arm fast.' },
+  { id: '215', name: 'Krunal Pandya', team: 'Royal Challengers Bengaluru', role: 'All-Rounder', country: 'India', basePrice: 25, age: 34, description: 'Left-handed allrounder who bowls slow left-arm orthodox.' },
+  { id: '216', name: 'Romario Shepherd', team: 'Royal Challengers Bengaluru', role: 'All-Rounder', country: 'West Indies', basePrice: 25, age: 30, description: 'Right-handed bowling allrounder who bowls right-arm fast medium.' },
+  { id: '217', name: 'Abhinandan Singh', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 28, description: 'Right-arm medium-fast bowler.' },
+  { id: '218', name: 'Satvik Deswal', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 18, description: 'Slow left-arm orthodox bowler.' },
+  { id: '219', name: 'Jacob Duffy', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'New Zealand', basePrice: 25, age: 31, description: 'Right-arm fast-medium bowler.' },
+  { id: '220', name: 'Josh Hazlewood', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'Australia', basePrice: 25, age: 34, description: 'Right-arm fast-medium bowler.' },
+  { id: '221', name: 'Bhuvneshwar Kumar', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 35, description: 'Right-arm medium bowler.' },
+  { id: '222', name: 'Vicky Ostwal', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 23, description: 'Slow left-arm orthodox bowler.' },
+  { id: '223', name: 'Rasikh Salam', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 25, description: 'Right-arm medium bowler.' },
+  { id: '224', name: 'Suyash Sharma', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 22, description: 'Legbreak googly bowler.' },
+  { id: '225', name: 'Swapnil Singh', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 34, description: 'Slow left-arm orthodox bowler.' },
+  { id: '226', name: 'Nuwan Thushara', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'Sri Lanka', basePrice: 25, age: 31, description: 'Right-arm medium-fast bowler.' },
+  { id: '227', name: 'Yash Dayal', team: 'Royal Challengers Bengaluru', role: 'Bowler', country: 'India', basePrice: 25, age: 27, description: 'Left-arm medium-fast bowler.' }
 ];
