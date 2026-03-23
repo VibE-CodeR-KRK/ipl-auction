@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Icons } from "@/components/Icons";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const howItWorks = [
   {
@@ -24,15 +26,27 @@ const howItWorks = [
 ];
 
 export default function Home() {
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-cricket');
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-grow">
         <section className="relative w-full h-[70vh] md:h-[80vh] flex items-center justify-center text-center">
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
-          <div className="relative z-10 container px-4 md:px-6">
+          {heroImage && (
+            <Image
+              src={heroImage.imageUrl}
+              alt={heroImage.description}
+              fill
+              className="object-cover z-0"
+              data-ai-hint={heroImage.imageHint}
+              priority
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent z-10"></div>
+          <div className="relative z-20 container px-4 md:px-6">
             <div className="max-w-4xl mx-auto space-y-4">
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-black tracking-tighter text-primary">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-black tracking-tighter">
                 Run your own IPL auction with friends.
               </h1>
               <p className="max-w-2xl mx-auto text-lg md:text-xl text-foreground/80">
