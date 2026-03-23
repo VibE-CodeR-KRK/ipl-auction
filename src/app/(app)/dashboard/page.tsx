@@ -42,6 +42,7 @@ export default function DashboardPage() {
       soldPlayers: {},
       auctionTimerDuration: timerDuration,
       skippedBy: [],
+      endAuctionVotes: [],
     };
 
     const newPlayer: RoomPlayer = {

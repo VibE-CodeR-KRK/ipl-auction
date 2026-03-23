@@ -43,6 +43,8 @@ export default function AuctionRoomPage() {
 
   const isHost = user?.uid === room?.hostId;
   const currentUserData = roomUsers.find(p => p.uid === user?.uid);
+  const hasBids = !!room?.currentBid.bidderId;
+  const hasVotedToEnd = room?.endAuctionVotes?.includes(user?.uid || '') || false;
 
   // Effect to show sold/unsold toasts and check for all skips
   useEffect(() => {
@@ -74,12 +76,12 @@ export default function AuctionRoomPage() {
 
     // Check if all players skipped
     const allSkipped = roomUsers.length > 0 && roomUsers.every(p => room.skippedBy?.includes(p.uid));
-    if (isHost && !isSelling && room.status === 'auctioning' && allSkipped) {
+    if (isHost && !isSelling && room.status === 'auctioning' && allSkipped && !hasBids) {
         setIsSelling(true);
         handleSellPlayer(true).finally(() => setIsSelling(false));
     }
 
-  }, [room, prevRoom, toast, roomUsers, isHost]);
+  }, [room, prevRoom, toast, roomUsers, isHost, hasBids, isSelling]);
 
   // Subscribe to room data
   useEffect(() => {
@@ -117,6 +119,18 @@ export default function AuctionRoomPage() {
       setCurrentPlayer(null);
     }
   }, [room?.currentPlayerId]);
+
+  // Effect to check if all players voted to end the auction
+  useEffect(() => {
+    if (!isHost || !room || room.status !== 'auctioning' || !roomUsers.length) return;
+
+    const allVotedToEnd = roomUsers.length > 0 && roomUsers.every(p => room.endAuctionVotes?.includes(p.uid));
+    if (allVotedToEnd) {
+        const roomRef = doc(firestore, `rooms/${roomId}`);
+        updateDoc(roomRef, { status: 'finished' });
+    }
+  }, [isHost, room?.endAuctionVotes, roomUsers, room?.status, roomId]);
+
   
   const handleSellPlayer = useCallback(async (forceSell: boolean = false) => {
     if (!isHost || !room || !roomId || room.status !== 'auctioning') return;
@@ -240,7 +254,8 @@ export default function AuctionRoomPage() {
             bidderName: null
         },
         timerEnd: Date.now() + (room.auctionTimerDuration * 1000),
-        skippedBy: []
+        skippedBy: [],
+        endAuctionVotes: []
     });
   };
 
@@ -267,19 +282,19 @@ export default function AuctionRoomPage() {
   };
   
   const handleSkip = async () => {
-      if (!user || !roomId || !room || room.status !== 'auctioning' || room.skippedBy?.includes(user.uid)) return;
+      if (!user || !roomId || !room || room.status !== 'auctioning' || room.skippedBy?.includes(user.uid) || hasBids) return;
       const roomRef = doc(firestore, `rooms/${roomId}`);
       await updateDoc(roomRef, {
           skippedBy: arrayUnion(user.uid)
       });
   };
 
-  const handleEndAuction = async () => {
-      if (!isHost || !roomId) return;
-      const roomRef = doc(firestore, `rooms/${roomId}`);
-      await updateDoc(roomRef, {
-          status: 'finished'
-      });
+  const handleVoteToEnd = async () => {
+    if (!user || !roomId || !room || room.status !== 'auctioning' || hasVotedToEnd) return;
+    const roomRef = doc(firestore, `rooms/${roomId}`);
+    await updateDoc(roomRef, {
+        endAuctionVotes: arrayUnion(user.uid)
+    });
   };
 
 
@@ -326,18 +341,16 @@ export default function AuctionRoomPage() {
   if (room.status === 'auctioning' && currentPlayer) {
     const isMyBid = room.currentBid.bidderId === user.uid;
     const hasSkipped = room.skippedBy?.includes(user.uid);
+    const skipButtonDisabled = timeLeft === 0 || hasSkipped || hasBids;
+
+    const getSkipButtonText = () => {
+        if (hasBids) return "Bidding has started";
+        if (hasSkipped) return "You have skipped";
+        return "Skip Player";
+    };
+
     return (
       <div className="space-y-6 relative">
-        {isHost && (
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-lg">Host Controls</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-wrap gap-2">
-                    <Button onClick={handleEndAuction} variant="destructive" size="sm"><Square className="mr-2"/> End Auction</Button>
-                </CardContent>
-            </Card>
-        )}
         <PlayerCard 
             player={currentPlayer} 
             currentBid={room.currentBid.amount}
@@ -373,12 +386,28 @@ export default function AuctionRoomPage() {
             </div>
           </CardContent>
           <CardFooter className="flex-col gap-2">
-            <Button variant="ghost" onClick={handleSkip} disabled={timeLeft === 0 || hasSkipped || isMyBid}>
+            <Button variant="ghost" onClick={handleSkip} disabled={skipButtonDisabled}>
                 <SkipForward className="mr-2"/>
-                {hasSkipped ? "You have skipped" : isMyBid ? "You are the highest bidder" : "Skip Player"}
+                {getSkipButtonText()}
             </Button>
             <p className="text-sm text-muted-foreground">{room.skippedBy?.length || 0} / {roomUsers.length} players have skipped</p>
           </CardFooter>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-lg">End Auction</CardTitle>
+                <CardDescription>The auction will end when all players vote to stop.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Button onClick={handleVoteToEnd} disabled={hasVotedToEnd} variant="destructive" size="sm">
+                    <Square className="mr-2"/>
+                    {hasVotedToEnd ? "Voted to End" : "Vote to End Auction"}
+                </Button>
+            </CardContent>
+            <CardFooter>
+                <p className="text-sm text-muted-foreground">{room.endAuctionVotes?.length || 0} / {roomUsers.length} players have voted to end.</p>
+            </CardFooter>
         </Card>
       </div>
     );

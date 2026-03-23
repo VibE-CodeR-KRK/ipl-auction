@@ -41,4 +41,5 @@ export type Room = {
   soldPlayers: { [key: string]: SquadPlayer };
   auctionTimerDuration: number;
   skippedBy: string[];
+  endAuctionVotes: string[];
 };
